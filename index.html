@@ -661,12 +661,17 @@
             position: fixed;
             inset: 0;
             z-index: 150;
-            background: rgba(4, 7, 14, 0.82);
+            background: rgba(4, 7, 14, 0.86);
             backdrop-filter: blur(10px);
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 20px;
+        }
+
+        .admin-overlay.is-fullscreen {
+            padding: 0;
+            background: var(--bg);
         }
 
         .admin-modal {
@@ -685,6 +690,16 @@
 
         .admin-modal.is-login {
             max-width: 440px;
+        }
+
+        .admin-modal.is-fullscreen {
+            width: 100vw;
+            height: 100vh;
+            max-width: none;
+            max-height: none;
+            border-radius: 0;
+            border: none;
+            box-shadow: none;
         }
 
         .admin-head {
@@ -785,11 +800,37 @@
         }
 
         .admin-body {
-            padding: 22px;
+            padding: 24px 28px;
             overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 22px;
+            flex: 1;
+        }
+
+        .admin-workspace {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 430px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .admin-workspace > .admin-form-card {
+            position: sticky;
+            top: 0;
+        }
+
+        @media (max-width: 980px) {
+            .admin-body {
+                padding: 18px;
+            }
+
+            .admin-workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-workspace > .admin-form-card {
+                position: static;
+            }
         }
 
         .admin-login-box {
@@ -909,13 +950,43 @@
 
         .admin-item-row {
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             justify-content: space-between;
-            gap: 14px;
+            gap: 12px;
             background: var(--panel);
             border: 1px solid var(--border);
             border-radius: 10px;
             padding: 12px 14px;
+            cursor: grab;
+            transition: border-color .15s ease, opacity .15s ease, transform .15s ease, box-shadow .15s ease;
+        }
+
+        .admin-item-row:active {
+            cursor: grabbing;
+        }
+
+        .admin-item-row.is-dragging {
+            opacity: 0.45;
+        }
+
+        .admin-item-row.is-drag-over {
+            border-color: var(--accent);
+            box-shadow: 0 -2px 0 0 var(--accent), 0 8px 24px rgba(63, 233, 196, 0.14);
+        }
+
+        .admin-drag-handle {
+            color: var(--text-faint);
+            font-family: var(--mono);
+            font-size: 14px;
+            letter-spacing: -2px;
+            user-select: none;
+            padding: 4px 4px;
+            flex-shrink: 0;
+            cursor: grab;
+        }
+
+        .admin-item-row:hover .admin-drag-handle {
+            color: var(--accent);
         }
 
         .admin-item-info {
@@ -942,6 +1013,13 @@
             display: flex;
             gap: 6px;
             flex-shrink: 0;
+            flex-wrap: wrap;
+        }
+
+        .admin-move-btn {
+            padding: 6px 9px;
+            font-size: 12px;
+            line-height: 1;
         }
 
         .social-row {
@@ -3646,6 +3724,7 @@
                 var overlay = document.getElementById('admin-overlay');
                 if (!overlay) return;
                 overlay.classList.add('hidden');
+                overlay.classList.remove('is-fullscreen');
                 overlay.setAttribute('aria-hidden', 'true');
             }
 
@@ -3653,6 +3732,7 @@
                 var overlay = document.getElementById('admin-overlay');
                 if (!overlay) return;
                 if (!isAdminUnlocked()) {
+                    overlay.classList.remove('is-fullscreen');
                     overlay.innerHTML = '' +
                         '<div class="admin-modal is-login">' +
                         '<div class="admin-head">' +
@@ -3687,14 +3767,15 @@
                     return;
                 }
 
+                overlay.classList.add('is-fullscreen');
                 var tabsHtml = ADMIN_TABS.map(function (t) {
                     return '<button type="button" class="admin-tab' + (adminState.tab === t.id ? ' active' : '') + '" data-admin-tab="' + t.id + '">' + escapeHtml(t.label) + '</button>';
                 }).join('');
 
                 overlay.innerHTML = '' +
-                    '<div class="admin-modal">' +
+                    '<div class="admin-modal is-fullscreen">' +
                     '<div class="admin-head">' +
-                    '<div class="admin-head-title">Portfolio Admin Panel <span class="admin-badge">UNLOCKED</span></div>' +
+                    '<div class="admin-head-title">Portfolio Admin Panel <span class="admin-badge">FULLSCREEN · UNLOCKED</span></div>' +
                     '<div class="admin-head-actions">' +
                     '<button type="button" class="admin-btn-sm primary" id="admin-export-btn">Export Updated index.html</button>' +
                     '<button type="button" class="admin-btn-sm danger" id="admin-reset-btn">Reset Defaults</button>' +
@@ -3851,7 +3932,11 @@
                     });
                 }
 
-                return formHtml + '<div><h4 style="margin:0 0 10px 0;font-family:var(--mono);font-size:12px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;">Existing Entries (' + escapeHtml(tab) + ')</h4>' + listHtml + '</div>';
+                return '<div class="admin-workspace">' + formHtml +
+                    '<div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;">' +
+                    '<h4 style="margin:0;font-family:var(--mono);font-size:12px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;">Existing Entries (' + escapeHtml(tab) + ')</h4>' +
+                    '<span style="font-family:var(--mono);font-size:11px;color:var(--accent);">Drag &amp; drop rows (or use ↑ / ↓) to reorder</span>' +
+                    '</div>' + listHtml + '</div></div>';
             }
 
             function renderFormSubmitBar(editing) {
@@ -3862,9 +3947,12 @@
             }
 
             function renderAdminRowHtml(idx, subKey, infoHtml) {
-                return '<div class="admin-item-row">' +
+                return '<div class="admin-item-row" draggable="true" data-drag-idx="' + idx + '" data-drag-sub="' + (subKey || '') + '">' +
+                    '<span class="admin-drag-handle" title="Drag to reorder" aria-hidden="true">⋮⋮</span>' +
                     '<div class="admin-item-info">' + infoHtml + '</div>' +
                     '<div class="admin-item-btns">' +
+                    '<button type="button" class="admin-btn-sm admin-move-btn" data-admin-move="-1" data-admin-idx="' + idx + '" data-admin-sub="' + (subKey || '') + '" title="Move up" aria-label="Move up">↑</button>' +
+                    '<button type="button" class="admin-btn-sm admin-move-btn" data-admin-move="1" data-admin-idx="' + idx + '" data-admin-sub="' + (subKey || '') + '" title="Move down" aria-label="Move down">↓</button>' +
                     '<button type="button" class="admin-btn-sm" data-admin-edit="' + idx + '" data-admin-sub="' + (subKey || '') + '">Edit</button>' +
                     '<button type="button" class="admin-btn-sm danger" data-admin-del="' + idx + '" data-admin-sub="' + (subKey || '') + '">Delete</button>' +
                     '</div>' +
@@ -3978,6 +4066,79 @@
                         handleAdminFormSubmit();
                     });
                 }
+
+                bindAdminReorder();
+            }
+
+            function reorderEntry(fromIdx, toIdx, sub) {
+                var targetArr = getTargetArray(adminState.tab, sub);
+                if (!targetArr || fromIdx === toIdx) return;
+                if (fromIdx < 0 || fromIdx >= targetArr.length || toIdx < 0 || toIdx >= targetArr.length) return;
+                var moved = targetArr.splice(fromIdx, 1)[0];
+                targetArr.splice(toIdx, 0, moved);
+                adminState.editIndex = null;
+                adminState.editSubKey = null;
+                savePortfolioData();
+                renderAll();
+                renderAdminModal();
+                showToast('Order updated!');
+            }
+
+            function bindAdminReorder() {
+                document.querySelectorAll('[data-admin-move]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        var delta = parseInt(btn.getAttribute('data-admin-move'), 10);
+                        var idx = parseInt(btn.getAttribute('data-admin-idx'), 10);
+                        var sub = btn.getAttribute('data-admin-sub') || '';
+                        reorderEntry(idx, idx + delta, sub);
+                    });
+                });
+
+                var dragSrc = null;
+                document.querySelectorAll('.admin-item-row[draggable="true"]').forEach(function (row) {
+                    row.addEventListener('dragstart', function (e) {
+                        dragSrc = {
+                            idx: parseInt(row.getAttribute('data-drag-idx'), 10),
+                            sub: row.getAttribute('data-drag-sub') || ''
+                        };
+                        row.classList.add('is-dragging');
+                        if (e.dataTransfer) {
+                            e.dataTransfer.effectAllowed = 'move';
+                            e.dataTransfer.setData('text/plain', String(dragSrc.idx));
+                        }
+                    });
+
+                    row.addEventListener('dragend', function () {
+                        dragSrc = null;
+                        document.querySelectorAll('.admin-item-row').forEach(function (r) {
+                            r.classList.remove('is-dragging', 'is-drag-over');
+                        });
+                    });
+
+                    row.addEventListener('dragover', function (e) {
+                        if (!dragSrc) return;
+                        var targetSub = row.getAttribute('data-drag-sub') || '';
+                        if (targetSub !== dragSrc.sub) return;
+                        e.preventDefault();
+                        if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+                        row.classList.add('is-drag-over');
+                    });
+
+                    row.addEventListener('dragleave', function () {
+                        row.classList.remove('is-drag-over');
+                    });
+
+                    row.addEventListener('drop', function (e) {
+                        if (!dragSrc) return;
+                        var targetIdx = parseInt(row.getAttribute('data-drag-idx'), 10);
+                        var targetSub = row.getAttribute('data-drag-sub') || '';
+                        if (targetSub !== dragSrc.sub) return;
+                        e.preventDefault();
+                        var fromIdx = dragSrc.idx;
+                        dragSrc = null;
+                        reorderEntry(fromIdx, targetIdx, targetSub);
+                    });
+                });
             }
 
             function getTargetArray(tab, sub) {
