@@ -462,55 +462,17 @@
         }
 
         /* ---------- Know Me More (About section) ---------- */
-        .about-band {
-            position: relative;
-            z-index: 2;
-            background: #f6f9fc;
-            color: #0b1b36;
-            border-top: 1px solid rgba(63, 233, 196, 0.22);
-            border-bottom: 1px solid rgba(11, 27, 54, 0.08);
-            overflow: hidden;
-        }
-
-        .about-band .light-ring-decor {
-            position: absolute;
-            right: -120px;
-            top: -120px;
-            width: 340px;
-            height: 340px;
-            border-radius: 50%;
-            border: 36px solid rgba(63, 233, 196, 0.16);
-            pointer-events: none;
-        }
-
-        .about-band .eyebrow {
-            color: #0a8f6a;
-        }
-
-        .about-band .eyebrow::before {
-            background: #0a8f6a;
-        }
-
-        .about-band .section-title {
-            color: #0b1b36;
-            margin-bottom: 16px;
-        }
-
-        .about-band .section-title span {
-            color: #0a8f6a;
-        }
-
         .about-grid {
             display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
-            gap: 56px;
+            grid-template-columns: 0.92fr 1.08fr;
+            gap: 52px;
             align-items: center;
         }
 
         @media (max-width: 900px) {
             .about-grid {
                 grid-template-columns: 1fr;
-                gap: 38px;
+                gap: 36px;
             }
         }
 
@@ -587,22 +549,15 @@
             white-space: nowrap;
         }
 
-        .about-band .hero-visual-shell {
-            color: var(--text);
-        }
-
-        .about-band .hero-visual {
-            box-shadow: 0 22px 55px rgba(11, 27, 54, 0.18);
-        }
-
-        .about-band .hero-panel {
-            box-shadow: 0 18px 46px rgba(11, 27, 54, 0.14);
+        .about-content .section-title {
+            margin-bottom: 16px;
         }
 
         .about-lead {
-            color: #475875;
+            color: var(--text-dim);
             font-size: 15.5px;
             margin: 0 0 28px 0;
+            line-height: 1.65;
         }
 
         .about-pillars {
@@ -610,48 +565,59 @@
             padding-left: 30px;
             display: flex;
             flex-direction: column;
-            gap: 24px;
+            gap: 18px;
         }
 
         .about-pillars::before {
             content: '';
             position: absolute;
             left: 6px;
-            top: 8px;
-            bottom: 8px;
+            top: 14px;
+            bottom: 14px;
             width: 1.5px;
-            background: rgba(10, 143, 106, 0.28);
+            background: var(--border);
         }
 
         .pillar-item {
             position: relative;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            transition: border-color .2s ease, transform .2s ease;
+        }
+
+        .pillar-item:hover {
+            border-color: rgba(63, 233, 196, 0.38);
+            transform: translateY(-2px);
         }
 
         .pillar-item::before {
             content: '';
             position: absolute;
             left: -30px;
-            top: 5px;
-            width: 13px;
-            height: 13px;
+            top: 22px;
+            width: 11px;
+            height: 11px;
             border-radius: 50%;
-            background: #22d39b;
-            border: 3px solid #d5f9ee;
-            box-shadow: 0 0 0 1px rgba(10, 143, 106, 0.4);
+            background: var(--bg);
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-dim);
         }
 
         .pillar-item h3 {
             font-family: var(--display);
-            font-size: 17.5px;
-            font-weight: 700;
-            color: #0b1b36;
+            font-size: 16.5px;
+            font-weight: 600;
+            color: var(--text);
             margin: 0 0 5px 0;
         }
 
         .pillar-item p {
             margin: 0;
-            font-size: 14px;
-            color: #4c5f7d;
+            font-size: 13.5px;
+            color: var(--text-dim);
+            line-height: 1.55;
         }
 
         .social-row {
@@ -2322,6 +2288,22 @@
                 { name: "CCNA-Introduction To Networks", issuer: "Cisco", image: "certificates/ccna-introduction-to-networks.png", link: "certificates/CCNA-_Introduction_to_Networks_certificate_umarjahangir.pdf" },
                 { name: "CCNA Switching, Routing, and Wireless Essentials", issuer: "Cisco", image: "certificates/ccna-introduction-to-networks.png", link: "certificates/CCNA Switching, Routing, and Wireless Essentials.pdf" },
                 { name: "DSA with Java", issuer: "Great Learning", image: "certificates/aws-cloud-practitioner.png", link: "certificates/DSA with Java.pdf" },
+                { name: "IBM DevOps and Software Engineering (Professional Certificate)", issuer: "IBM · Coursera", link: "certificates/IBM_DevOps_N_SoftwareEngineering/1_IBM DevOps and Software.pdf" },
+                { name: "Introduction to DevOps", issuer: "IBM · Coursera", link: "certificates/IBM_DevOps_N_SoftwareEngineering/2_Introduction to DevOps.pdf" },
+                { name: "Introduction to Cloud Computing", issuer: "IBM · Coursera", link: "certificates/IBM_DevOps_N_SoftwareEngineering/3_Introduction to Cloud Computing.pdf" },
+                { name: "Introduction to Agile Development and Scrum", issuer: "IBM · Coursera", link: "certificates/IBM_DevOps_N_SoftwareEngineering/4_Introduction to Agile Development and Scrum.pdf" },
+                { name: "Introduction to Software Engineering", issuer: "IBM · Coursera", link: "certificates/IBM_DevOps_N_SoftwareEngineering/5_Introduction to Software Engineering.pdf" },
+                { name: "Getting Started with Git and GitHub", issuer: "IBM · Coursera", link: "certificates/IBM_DevOps_N_SoftwareEngineering/6_Getting Started with Git and GitHub.pdf" },
+                { name: "Hands-on Introduction to Linux Commands and Shell Scripting", issuer: "IBM · Coursera", link: "certificates/IBM_DevOps_N_SoftwareEngineering/7_Hands-on Introduction to Linux Commands and.pdf" },
+                { name: "Python for Data Science & AI: Hands-On Development", issuer: "IBM · Coursera", link: "certificates/IBM_DevOps_N_SoftwareEngineering/8_Python for Data Science and AIHands-On.pdf" },
+                { name: "Build & Deploy AI Applications with Python & Flask", issuer: "IBM · Coursera", link: "certificates/IBM_DevOps_N_SoftwareEngineering/9_Build & Deploy AI Applications with Python and Flask.pdf" },
+                { name: "Introduction to Containers w/ Docker, Kubernetes & OpenShift", issuer: "IBM · Coursera", link: "certificates/IBM_DevOps_N_SoftwareEngineering/10_Introduction to Containers, Docker, Kubernetes.pdf" },
+                { name: "Application Development using Microservices and Serverless", issuer: "IBM · Coursera", link: "certificates/IBM_DevOps_N_SoftwareEngineering/11_Application Development using Microservices and Serverless.pdf" },
+                { name: "Introduction to Test and Behavior Driven Development", issuer: "IBM · Coursera", link: "certificates/IBM_DevOps_N_SoftwareEngineering/12_Introduction to Test and Behavior Driven Development.pdf" },
+                { name: "Continuous Integration and Continuous Delivery (CI/CD)", issuer: "IBM · Coursera", link: "certificates/IBM_DevOps_N_SoftwareEngineering/13_Continuous Integration and Continuous Delivery (CICD).pdf" },
+                { name: "Application Security for Developers and DevOps Professionals", issuer: "IBM · Coursera", link: "certificates/IBM_DevOps_N_SoftwareEngineering/14_Application Security for Developers and DevOps Professionals.pdf" },
+                { name: "Monitoring and Observability for Development and DevOps", issuer: "IBM · Coursera", link: "certificates/IBM_DevOps_N_SoftwareEngineering/15_Monitoring and Observability for Development and DevOps.pdf" },
+                { name: "DevOps Capstone Project", issuer: "IBM · Coursera", link: "certificates/IBM_DevOps_N_SoftwareEngineering/16_DevOps Capstone Project.pdf" },
                 { name: "Introduction To Devops", issuer: "Great Learning", image: "certificates/aws-cloud-practitioner.png", link: "certificates/IntroToDevops.pdf" },
                 { name: "Agile", issuer: "SimpliLearn Skill up", image: "certificates/aws-cloud-practitioner.png", link: "certificates/Agile.pdf" },
                 { name: "Web development", issuer: "InfosysSpringBoard", image: "certificates/aws-cloud-practitioner.png", link: "certificates/webDevelopmentHTMLandCSS.pdf" },
@@ -2586,9 +2568,7 @@
 
             function renderAbout() {
                 return '' +
-                    '<div class="about-band" id="about">' +
-                    '<div class="light-ring-decor" aria-hidden="true"></div>' +
-                    '<section class="section" data-scene="network">' +
+                    '<section class="section" data-scene="network" id="about">' +
                     '<div class="about-grid">' +
                     '<div class="hero-visual-shell">' +
                     '<div class="hero-panel">' +
@@ -2612,9 +2592,9 @@
                     '</div>' +
                     '</div>' +
                     '</div>' +
-                    '<div>' +
+                    '<div class="about-content">' +
                     '<div class="eyebrow">Profile</div>' +
-                    '<h2 class="section-title">KNOW ME <span>MORE</span></h2>' +
+                    '<h2 class="section-title">Know Me <span>More</span></h2>' +
                     '<p class="about-lead">I build and secure end-to-end systems across full-stack engineering, applied AI/ML, IoT, and cybersecurity—turning research ideas into working products, industrial deployments, and filed patents.</p>' +
                     '<div class="about-pillars">' +
                     '<div class="pillar-item">' +
@@ -2632,8 +2612,7 @@
                     '</div>' +
                     '</div>' +
                     '</div>' +
-                    '</section>' +
-                    '</div>';
+                    '</section>';
             }
 
             function renderEducation(list) {
@@ -2733,7 +2712,7 @@
                         '<div class="badge">' + ICONS.award + '</div>' +
                         '<h3>' + escapeHtml(c.name) + '</h3>' +
                         (c.issuer ? '<div class="issuer">' + escapeHtml(c.issuer) + '</div>' : '') +
-                        (c.link ? '<a class="view-link" href="' + escapeHtml(c.link) + '" target="_blank" rel="noopener">' + ICONS.paperclip + ' View certificate</a>' : '') +
+                        (c.link ? '<a class="view-link" href="' + encodeURI(c.link) + '" target="_blank" rel="noopener">' + ICONS.paperclip + ' View certificate</a>' : '') +
                         '</div>' +
                         '</div>';
                 }).join('') : '<div class="empty-note">// no certifications added yet — edit the CERTIFICATIONS array in the code</div>';
