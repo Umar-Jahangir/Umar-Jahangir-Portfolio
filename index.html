@@ -3739,11 +3739,11 @@
                     overlay.innerHTML = '' +
                         '<div class="admin-modal is-login">' +
                         '<div class="admin-head">' +
-                        '<div class="admin-head-title">Admin Access <span class="admin-badge">SHA-256</span></div>' +
+                        '<div class="admin-head-title">Admin Access <span class="admin-badge">PRIVATE</span></div>' +
                         '<button type="button" class="admin-btn-sm" id="admin-close-btn">Close</button>' +
                         '</div>' +
                         '<form class="admin-login-box" id="admin-login-form">' +
-                        '<p>Enter your admin password to manage portfolio sections. Authentication is verified locally with salted SHA-256 encryption.</p>' +
+                        '<p>Enter your admin password to manage portfolio sections.</p>' +
                         (adminState.loginError ? '<div class="admin-error">' + escapeHtml(adminState.loginError) + '</div>' : '') +
                         '<div class="admin-field"><label for="admin-pass-input">Password</label><input type="password" id="admin-pass-input" placeholder="Enter admin password" autocomplete="current-password" required /></div>' +
                         '<div style="display:flex;gap:10px;justify-content:flex-end;">' +
