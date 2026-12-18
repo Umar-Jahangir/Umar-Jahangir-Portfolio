@@ -364,7 +364,7 @@
 
         .hero-actions {
             display: flex;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
             align-items: center;
         }
@@ -379,6 +379,16 @@
             font-size: 14px;
             border: 1px solid transparent;
             transition: all .18s ease;
+        }
+
+        .btn-pill {
+            border-radius: 999px;
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            padding: 12px 22px;
         }
 
         .btn-primary {
@@ -400,6 +410,248 @@
         .btn-ghost:hover {
             border-color: var(--accent);
             color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* ---------- left vertical quick-links rail ---------- */
+        .left-social-rail {
+            position: fixed;
+            left: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 45;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .left-social-rail::before,
+        .left-social-rail::after {
+            content: '';
+            width: 1px;
+            height: 46px;
+            background: rgba(148, 163, 184, 0.28);
+        }
+
+        .rail-icon-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(232, 237, 246, 0.94);
+            color: #070b13;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+        }
+
+        .rail-icon-btn:hover {
+            background: var(--accent);
+            color: #04140f;
+            transform: scale(1.12);
+            box-shadow: 0 0 18px rgba(63, 233, 196, 0.4);
+        }
+
+        @media (max-width: 1280px) {
+            .left-social-rail {
+                display: none;
+            }
+        }
+
+        /* ---------- Know Me More (About section) ---------- */
+        .about-band {
+            position: relative;
+            z-index: 2;
+            background: #f6f9fc;
+            color: #0b1b36;
+            border-top: 1px solid rgba(63, 233, 196, 0.22);
+            border-bottom: 1px solid rgba(11, 27, 54, 0.08);
+            overflow: hidden;
+        }
+
+        .about-band .light-ring-decor {
+            position: absolute;
+            right: -120px;
+            top: -120px;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            border: 36px solid rgba(63, 233, 196, 0.16);
+            pointer-events: none;
+        }
+
+        .about-band .eyebrow {
+            color: #0a8f6a;
+        }
+
+        .about-band .eyebrow::before {
+            background: #0a8f6a;
+        }
+
+        .about-band .section-title {
+            color: #0b1b36;
+            margin-bottom: 16px;
+        }
+
+        .about-band .section-title span {
+            color: #0a8f6a;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 38px;
+            }
+        }
+
+        .hero-photo-card {
+            position: relative;
+            max-width: 390px;
+            width: 100%;
+            margin: 0 auto;
+            border-radius: 20px;
+            padding: 10px;
+            background: linear-gradient(145deg, rgba(63, 233, 196, 0.25), rgba(15, 22, 38, 0.95) 50%, rgba(141, 123, 247, 0.25));
+            border: 1px solid rgba(63, 233, 196, 0.35);
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-photo-inner {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            background: var(--panel);
+            aspect-ratio: 4 / 4.8;
+        }
+
+        .hero-photo-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+
+        .hero-photo-inner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 62%, rgba(7, 11, 19, 0.88) 100%);
+            pointer-events: none;
+        }
+
+        .hero-photo-caption {
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 14px;
+            z-index: 2;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .hero-photo-caption strong {
+            display: block;
+            font-family: var(--display);
+            font-size: 14px;
+            color: var(--text);
+            letter-spacing: .04em;
+        }
+
+        .hero-photo-caption span {
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--accent);
+        }
+
+        .hero-photo-badge {
+            font-family: var(--mono);
+            font-size: 10.5px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: rgba(7, 11, 19, 0.82);
+            border: 1px solid rgba(63, 233, 196, 0.4);
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        .about-band .hero-visual-shell {
+            color: var(--text);
+        }
+
+        .about-band .hero-visual {
+            box-shadow: 0 22px 55px rgba(11, 27, 54, 0.18);
+        }
+
+        .about-band .hero-panel {
+            box-shadow: 0 18px 46px rgba(11, 27, 54, 0.14);
+        }
+
+        .about-lead {
+            color: #475875;
+            font-size: 15.5px;
+            margin: 0 0 28px 0;
+        }
+
+        .about-pillars {
+            position: relative;
+            padding-left: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .about-pillars::before {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 8px;
+            bottom: 8px;
+            width: 1.5px;
+            background: rgba(10, 143, 106, 0.28);
+        }
+
+        .pillar-item {
+            position: relative;
+        }
+
+        .pillar-item::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: #22d39b;
+            border: 3px solid #d5f9ee;
+            box-shadow: 0 0 0 1px rgba(10, 143, 106, 0.4);
+        }
+
+        .pillar-item h3 {
+            font-family: var(--display);
+            font-size: 17.5px;
+            font-weight: 700;
+            color: #0b1b36;
+            margin: 0 0 5px 0;
+        }
+
+        .pillar-item p {
+            margin: 0;
+            font-size: 14px;
+            color: #4c5f7d;
         }
 
         .social-row {
@@ -1886,6 +2138,7 @@
                 <a class="logo-btn" id="logo-btn" href="#home" aria-label="Home"></a>
                 <div class="nav-links" id="nav-links">
                     <a href="#home">Home</a>
+                    <a href="#about">About</a>
                     <a href="#education">Education</a>
                     <a href="#experience">Experience</a>
                     <a href="#skills">Skills</a>
@@ -1899,6 +2152,8 @@
                 <button class="menu-toggle" id="menu-toggle"></button>
             </div>
         </nav>
+
+        <aside class="left-social-rail" id="left-social-rail" aria-label="Quick links"></aside>
 
         <main id="public-view"></main>
 
@@ -2025,7 +2280,8 @@
                     title: "Internal Smart India Hackathon 2026",
                     subtitle: "Winner",
                     meta: "Vishwakarma Institute of Technology, 2026",
-                    description: "Our Team End_Game won ISIH'26."
+                    description: "Our Team End_Game won ISIH'26.",
+                    link: "Achievements/ISIH'26_WinningCertificate.jpeg"
                 },
                 {
                     icon: "target",
@@ -2142,8 +2398,7 @@
 
             /* Research papers: no image, just a title and a link — e.g. the IEEE Xplore page for it. */
             var RESEARCH = [
-                // { title: "Research Paper (Filed)", link: "ResearchPaper/meditrack-filed-proof.pdf" },
-                { title: "Research Paper Comming soon", link: "ResearchPaper/meditrack-published-proof.pdf" }
+                { title: "IEEE Xplore Published Research Paper", link: "https://ieeexplore.ieee.org/document/11747923" }
             ];
 
             // Projects.........................................................................................................................................................................................................................................................................................................................................
@@ -2262,6 +2517,7 @@
             function renderAll() {
                 var html = '';
                 html += renderHero();
+                html += renderAbout();
                 html += renderEducation(EDUCATION);
                 html += renderExperience(EXPERIENCE, EXTRACURRICULAR);
                 html += renderSkills(SKILLS);
@@ -2273,7 +2529,20 @@
                 html += renderContact(CONTACT);
                 document.getElementById('public-view').innerHTML = html;
                 document.getElementById('footer-year').textContent = new Date().getFullYear();
+                renderLeftRail();
                 bindEvents();
+            }
+
+            function renderLeftRail() {
+                var rail = document.getElementById('left-social-rail');
+                if (!rail) return;
+                rail.innerHTML = '' +
+                    '<a class="rail-icon-btn" href="' + escapeHtml(CONTACT.github) + '" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">' + ICONS.github + '</a>' +
+                    '<a class="rail-icon-btn" href="' + escapeHtml(CONTACT.linkedin) + '" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">' + ICONS.linkedin + '</a>' +
+                    '<a class="rail-icon-btn" href="#projects" title="Projects" aria-label="Projects">' + ICONS.code + '</a>' +
+                    '<a class="rail-icon-btn" href="mailto:' + escapeHtml(CONTACT.email) + '" title="Email" aria-label="Email">' + ICONS.mail + '</a>' +
+                    '<a class="rail-icon-btn" href="Resume/Umar Jahangir.pdf" target="_blank" rel="noopener" title="View Resume" aria-label="View Resume">' + ICONS.filetext + '</a>' +
+                    '<a class="rail-icon-btn" href="#contact" title="Contact" aria-label="Contact">' + ICONS.phone + '</a>';
             }
 
             function renderHero() {
@@ -2291,8 +2560,9 @@
                     '<div class="stat"><b>1</b><span>Research Paper</span></div>' +
                     '</div>' +
                     '<div class="hero-actions">' +
-                    '<a class="btn btn-primary" id="download-resume-btn" href="Resume/Umar Jahangir.pdf" download="Resume/Umar Jahangir.pdf">' + ICONS.download + ' Download Resume</a>' +
-                    '<a class="btn btn-ghost" href="#contact">Get in touch</a>' +
+                    '<a class="btn btn-primary btn-pill" id="download-resume-btn" href="Resume/Umar Jahangir.pdf" download="Umar Jahangir.pdf">' + ICONS.download + ' Download Resume</a>' +
+                    '<a class="btn btn-ghost btn-pill" id="view-resume-btn" href="Resume/Umar Jahangir.pdf" target="_blank" rel="noopener">' + ICONS.filetext + ' View Resume</a>' +
+                    '<a class="btn btn-ghost btn-pill" href="#projects">Projects</a>' +
                     '</div>' +
                     '<div class="social-row">' +
                     '<a class="icon-btn" href="' + escapeHtml(CONTACT.github) + '" target="_blank" rel="noopener">' + ICONS.github + '</a>' +
@@ -2301,14 +2571,31 @@
                     '</div>' +
                     '</div>' +
 
-                    '<div class="hero-visual-shell">' +
+                    '<div class="hero-photo-card">' +
+                    '<div class="hero-photo-inner">' +
+                    '<img src="Pic/ProfilePic.jpeg" alt="Umar Jahangir" />' +
+                    '<div class="hero-photo-caption">' +
+                    '<div><strong>UMAR JAHANGIR</strong><span>VIT Pune · CSE (IoT, Cyber &amp; Blockchain)</span></div>' +
+                    '<span class="hero-photo-badge">OPEN TO WORK</span>' +
+                    '</div>' +
+                    '</div>' +
+                    '</div>' +
+                    '</div>' +
+                    '</section>';
+            }
 
+            function renderAbout() {
+                return '' +
+                    '<div class="about-band" id="about">' +
+                    '<div class="light-ring-decor" aria-hidden="true"></div>' +
+                    '<section class="section" data-scene="network">' +
+                    '<div class="about-grid">' +
+                    '<div class="hero-visual-shell">' +
                     '<div class="hero-panel">' +
                     '<div class="hero-panel-bar"><span></span><span></span><span></span></div>' +
                     '<div class="hero-panel-body"><pre><span class="l1">About Me</span>\n' +
                     'Location\n<span class="l2">→ Pune, Maharashtra</span>\n\nstatus\n<span class="l2">→ Open To Work</span>\n\npatents -- 7\n<span class="l2">→ 7 filed & 1 published</span>_</pre></div>' +
                     '</div>' +
-
                     '<div class="hero-visual" aria-hidden="true">' +
                     '<div class="hero-visual-caption"><span>LIVE SYSTEM MAP</span><strong></strong></div>' +
                     '<div class="atom" id="atom-system">' +
@@ -2324,12 +2611,29 @@
                     '<div class="atom-electron" data-orbit="2" data-phase="180"><span class="hero-node node-f">SECURITY</span></div>' +
                     '</div>' +
                     '</div>' +
-
-                   
-
+                    '</div>' +
+                    '<div>' +
+                    '<div class="eyebrow">Profile</div>' +
+                    '<h2 class="section-title">KNOW ME <span>MORE</span></h2>' +
+                    '<p class="about-lead">I build and secure end-to-end systems across full-stack engineering, applied AI/ML, IoT, and cybersecurity—turning research ideas into working products, industrial deployments, and filed patents.</p>' +
+                    '<div class="about-pillars">' +
+                    '<div class="pillar-item">' +
+                    '<h3>Full-Stack &amp; Mobile Engineering</h3>' +
+                    '<p>Built production React Native / Expo apps, Node.js &amp; Express APIs, AWS S3 pipelines, and JWT role-based workflows across internships and projects.</p>' +
+                    '</div>' +
+                    '<div class="pillar-item">' +
+                    '<h3>Cybersecurity &amp; Application Hardening</h3>' +
+                    '<p>Conducted authorized penetration testing in Dockerized environments using Kali Linux, Nmap, Wireshark, and OWASP ZAP against SQLi, NoSQLi, and auth flaws.</p>' +
+                    '</div>' +
+                    '<div class="pillar-item">' +
+                    '<h3>Applied AI, Edge IoT &amp; Innovation</h3>' +
+                    '<p>Developed causal ML/RL analytics, explainable credit &amp; bias auditing tools, and privacy-preserving edge AI systems backed by 7 patent filings and 1 published patent.</p>' +
                     '</div>' +
                     '</div>' +
-                    '</section>';
+                    '</div>' +
+                    '</div>' +
+                    '</section>' +
+                    '</div>';
             }
 
             function renderEducation(list) {
