@@ -462,17 +462,55 @@
         }
 
         /* ---------- Know Me More (About section) ---------- */
+        .about-band {
+            position: relative;
+            z-index: 2;
+            background: #f6f9fc;
+            color: #0b1b36;
+            border-top: 1px solid rgba(63, 233, 196, 0.22);
+            border-bottom: 1px solid rgba(11, 27, 54, 0.08);
+            overflow: hidden;
+        }
+
+        .about-band .light-ring-decor {
+            position: absolute;
+            right: -120px;
+            top: -120px;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            border: 36px solid rgba(63, 233, 196, 0.16);
+            pointer-events: none;
+        }
+
+        .about-band .eyebrow {
+            color: #0a8f6a;
+        }
+
+        .about-band .eyebrow::before {
+            background: #0a8f6a;
+        }
+
+        .about-band .section-title {
+            color: #0b1b36;
+            margin-bottom: 16px;
+        }
+
+        .about-band .section-title span {
+            color: #0a8f6a;
+        }
+
         .about-grid {
             display: grid;
-            grid-template-columns: 0.92fr 1.08fr;
-            gap: 52px;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 56px;
             align-items: center;
         }
 
         @media (max-width: 900px) {
             .about-grid {
                 grid-template-columns: 1fr;
-                gap: 36px;
+                gap: 38px;
             }
         }
 
@@ -549,12 +587,20 @@
             white-space: nowrap;
         }
 
-        .about-content .section-title {
-            margin-bottom: 16px;
+        .about-band .hero-visual-shell {
+            color: var(--text);
+        }
+
+        .about-band .hero-visual {
+            box-shadow: 0 22px 55px rgba(11, 27, 54, 0.18);
+        }
+
+        .about-band .hero-panel {
+            box-shadow: 0 18px 46px rgba(11, 27, 54, 0.14);
         }
 
         .about-lead {
-            color: var(--text-dim);
+            color: #475875;
             font-size: 15.5px;
             margin: 0 0 28px 0;
             line-height: 1.65;
@@ -565,59 +611,337 @@
             padding-left: 30px;
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 24px;
         }
 
         .about-pillars::before {
             content: '';
             position: absolute;
             left: 6px;
-            top: 14px;
-            bottom: 14px;
+            top: 8px;
+            bottom: 8px;
             width: 1.5px;
-            background: var(--border);
+            background: rgba(10, 143, 106, 0.28);
         }
 
         .pillar-item {
             position: relative;
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 18px 20px;
-            transition: border-color .2s ease, transform .2s ease;
-        }
-
-        .pillar-item:hover {
-            border-color: rgba(63, 233, 196, 0.38);
-            transform: translateY(-2px);
         }
 
         .pillar-item::before {
             content: '';
             position: absolute;
             left: -30px;
-            top: 22px;
-            width: 11px;
-            height: 11px;
+            top: 5px;
+            width: 13px;
+            height: 13px;
             border-radius: 50%;
-            background: var(--bg);
-            border: 2px solid var(--accent);
-            box-shadow: 0 0 0 4px var(--accent-dim);
+            background: #22d39b;
+            border: 3px solid #d5f9ee;
+            box-shadow: 0 0 0 1px rgba(10, 143, 106, 0.4);
         }
 
         .pillar-item h3 {
             font-family: var(--display);
-            font-size: 16.5px;
-            font-weight: 600;
-            color: var(--text);
+            font-size: 17.5px;
+            font-weight: 700;
+            color: #0b1b36;
             margin: 0 0 5px 0;
         }
 
         .pillar-item p {
             margin: 0;
+            font-size: 14px;
+            color: #4c5f7d;
+            line-height: 1.55;
+        }
+
+        /* ---------- Admin Panel Modal ---------- */
+        .admin-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 150;
+            background: rgba(4, 7, 14, 0.82);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .admin-modal {
+            width: 100%;
+            max-width: 980px;
+            max-height: 90vh;
+            background: var(--bg-2);
+            border: 1px solid rgba(63, 233, 196, 0.32);
+            border-radius: 18px;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            color: var(--text);
+        }
+
+        .admin-modal.is-login {
+            max-width: 440px;
+        }
+
+        .admin-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px 22px;
+            background: var(--panel);
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .admin-head-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--display);
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .admin-badge {
+            font-family: var(--mono);
+            font-size: 10.5px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--accent-dim);
+            color: var(--accent);
+            border: 1px solid rgba(63, 233, 196, 0.35);
+        }
+
+        .admin-head-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .admin-btn-sm {
+            padding: 7px 13px;
+            border-radius: 8px;
+            font-family: var(--mono);
+            font-size: 11.5px;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            background: var(--panel-2);
+            color: var(--text);
+            transition: all .15s ease;
+        }
+
+        .admin-btn-sm:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .admin-btn-sm.primary {
+            background: var(--accent);
+            color: #04140f;
+            border-color: var(--accent);
+        }
+
+        .admin-btn-sm.danger:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 6px;
+            padding: 12px 22px;
+            background: rgba(7, 11, 19, 0.5);
+            border-bottom: 1px solid var(--border-soft);
+            overflow-x: auto;
+        }
+
+        .admin-tab {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-dim);
+            font-family: var(--mono);
+            font-size: 12px;
+            padding: 7px 12px;
+            border-radius: 8px;
+            white-space: nowrap;
+            transition: all .15s ease;
+        }
+
+        .admin-tab:hover {
+            color: var(--text);
+            background: var(--panel);
+        }
+
+        .admin-tab.active {
+            background: var(--accent-dim);
+            border-color: rgba(63, 233, 196, 0.45);
+            color: var(--accent);
+        }
+
+        .admin-body {
+            padding: 22px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .admin-login-box {
+            padding: 26px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .admin-login-box p {
+            margin: 0;
             font-size: 13.5px;
             color: var(--text-dim);
-            line-height: 1.55;
+        }
+
+        .admin-error {
+            font-family: var(--mono);
+            font-size: 12px;
+            color: var(--danger);
+            background: rgba(239, 114, 114, 0.12);
+            border: 1px solid rgba(239, 114, 114, 0.35);
+            border-radius: 8px;
+            padding: 8px 12px;
+        }
+
+        .admin-form-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px 20px;
+        }
+
+        .admin-form-card h4 {
+            margin: 0 0 14px 0;
+            font-family: var(--display);
+            font-size: 15.5px;
+            color: var(--accent);
+        }
+
+        .admin-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        @media (max-width: 680px) {
+            .admin-grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .admin-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .admin-field label {
+            font-family: var(--mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .07em;
+            color: var(--text-dim);
+        }
+
+        .admin-field input,
+        .admin-field textarea,
+        .admin-field select {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 9px 12px;
+            color: var(--text);
+            font-size: 13.5px;
+            outline: none;
+        }
+
+        .admin-field input:focus,
+        .admin-field textarea:focus,
+        .admin-field select:focus {
+            border-color: var(--accent);
+        }
+
+        .admin-field textarea {
+            min-height: 78px;
+            resize: vertical;
+        }
+
+        .admin-toggle-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 6px 0 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: rgba(7, 11, 19, 0.55);
+            border: 1px solid var(--border-soft);
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--text);
+        }
+
+        .admin-toggle-row input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .admin-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .admin-item-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+
+        .admin-item-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .admin-item-info strong {
+            display: block;
+            font-size: 14px;
+            color: var(--text);
+            margin-bottom: 3px;
+        }
+
+        .admin-item-info span {
+            display: block;
+            font-family: var(--mono);
+            font-size: 11.5px;
+            color: var(--text-dim);
+            word-break: break-word;
+        }
+
+        .admin-item-btns {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
         }
 
         .social-row {
@@ -2101,7 +2425,7 @@
         <!-- Navigation/NavBar............................................................................................................................................................................................................................... -->
         <nav id="navbar">
             <div class="nav-inner">
-                <a class="logo-btn" id="logo-btn" href="#home" aria-label="Home"></a>
+                <button type="button" class="logo-btn" id="logo-btn" aria-label="Open Admin Panel" title="Admin Panel"></button>
                 <div class="nav-links" id="nav-links">
                     <a href="#home">Home</a>
                     <a href="#about">About</a>
@@ -2127,6 +2451,8 @@
             <p>&copy; <span id="footer-year"></span> Umar Jahangir · Built with intent, not templates.</p>
         </footer>
     </div>
+
+    <div class="admin-overlay hidden" id="admin-overlay" role="dialog" aria-modal="true" aria-label="Portfolio Admin Panel"></div>
 
 
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
@@ -2184,7 +2510,7 @@
 
             // Add Content Below.........................................................................................................................................................................................................................................................................................................................................
 
-
+            /* DATA_START */
             // Education.........................................................................................................................................................................................................................................................................................................................................
             var EDUCATION = [
                 { institution: "Vishwakarma Institute of Technology", degree: "B.Tech in Computer Science and Engineering (IoT, Cybersecurity & Blockchain)", duration: "Aug 2024 – 2028 (Present)", description: "Patents: 7 · Research Paper: 1" },
@@ -2477,6 +2803,85 @@
                     githubLink: "https://github.com/Umar-Jahangir/Retail-Causal-AI"
                 }
             ];
+            /* DATA_END */
+
+            var DATA_STORAGE_KEY = 'uj_portfolio_data_v1';
+            var DATA_VERSION_KEY = 'uj_portfolio_data_ver';
+            var DATA_VERSION = '2026-12-18-v2';
+
+            function cloneDefaults() {
+                return JSON.parse(JSON.stringify({
+                    EDUCATION: EDUCATION,
+                    EXPERIENCE: EXPERIENCE,
+                    EXTRACURRICULAR: EXTRACURRICULAR,
+                    SKILLS: SKILLS,
+                    ACHIEVEMENTS: ACHIEVEMENTS,
+                    CERTIFICATIONS: CERTIFICATIONS,
+                    PATENTS: PATENTS,
+                    RESEARCH: RESEARCH,
+                    PROJECTS: PROJECTS
+                }));
+            }
+
+            var DEFAULT_DATA = cloneDefaults();
+
+            function applyDataObject(d) {
+                if (!d) return;
+                if (Array.isArray(d.EDUCATION)) EDUCATION = d.EDUCATION;
+                if (Array.isArray(d.EXPERIENCE)) EXPERIENCE = d.EXPERIENCE;
+                if (Array.isArray(d.EXTRACURRICULAR)) EXTRACURRICULAR = d.EXTRACURRICULAR;
+                if (Array.isArray(d.SKILLS)) SKILLS = d.SKILLS;
+                if (Array.isArray(d.ACHIEVEMENTS)) ACHIEVEMENTS = d.ACHIEVEMENTS;
+                if (Array.isArray(d.CERTIFICATIONS)) CERTIFICATIONS = d.CERTIFICATIONS;
+                if (Array.isArray(d.PATENTS)) PATENTS = d.PATENTS;
+                if (Array.isArray(d.RESEARCH)) RESEARCH = d.RESEARCH;
+                if (Array.isArray(d.PROJECTS)) PROJECTS = d.PROJECTS;
+            }
+
+            function loadPortfolioData() {
+                try {
+                    var ver = localStorage.getItem(DATA_VERSION_KEY);
+                    if (ver !== DATA_VERSION) {
+                        localStorage.removeItem(DATA_STORAGE_KEY);
+                        localStorage.setItem(DATA_VERSION_KEY, DATA_VERSION);
+                        return;
+                    }
+                    var raw = localStorage.getItem(DATA_STORAGE_KEY);
+                    if (raw) applyDataObject(JSON.parse(raw));
+                } catch (e) {
+                    console.warn('Could not load saved portfolio data:', e);
+                }
+            }
+
+            function savePortfolioData() {
+                try {
+                    localStorage.setItem(DATA_VERSION_KEY, DATA_VERSION);
+                    localStorage.setItem(DATA_STORAGE_KEY, JSON.stringify({
+                        EDUCATION: EDUCATION,
+                        EXPERIENCE: EXPERIENCE,
+                        EXTRACURRICULAR: EXTRACURRICULAR,
+                        SKILLS: SKILLS,
+                        ACHIEVEMENTS: ACHIEVEMENTS,
+                        CERTIFICATIONS: CERTIFICATIONS,
+                        PATENTS: PATENTS,
+                        RESEARCH: RESEARCH,
+                        PROJECTS: PROJECTS
+                    }));
+                } catch (e) {
+                    console.warn('Could not save portfolio data:', e);
+                }
+            }
+
+            function resetPortfolioData() {
+                try {
+                    localStorage.removeItem(DATA_STORAGE_KEY);
+                    localStorage.setItem(DATA_VERSION_KEY, DATA_VERSION);
+                } catch (e) {}
+                applyDataObject(cloneDefaults());
+                DEFAULT_DATA = cloneDefaults();
+            }
+
+            loadPortfolioData();
             
             
             
@@ -2513,6 +2918,7 @@
                 document.getElementById('footer-year').textContent = new Date().getFullYear();
                 renderLeftRail();
                 bindEvents();
+                initAtomOrbits();
             }
 
             function renderLeftRail() {
@@ -2568,7 +2974,9 @@
 
             function renderAbout() {
                 return '' +
-                    '<section class="section" data-scene="network" id="about">' +
+                    '<div class="about-band" id="about">' +
+                    '<div class="light-ring-decor" aria-hidden="true"></div>' +
+                    '<section class="section" data-scene="network">' +
                     '<div class="about-grid">' +
                     '<div class="hero-visual-shell">' +
                     '<div class="hero-panel">' +
@@ -2592,9 +3000,9 @@
                     '</div>' +
                     '</div>' +
                     '</div>' +
-                    '<div class="about-content">' +
+                    '<div>' +
                     '<div class="eyebrow">Profile</div>' +
-                    '<h2 class="section-title">Know Me <span>More</span></h2>' +
+                    '<h2 class="section-title">KNOW ME <span>MORE</span></h2>' +
                     '<p class="about-lead">I build and secure end-to-end systems across full-stack engineering, applied AI/ML, IoT, and cybersecurity—turning research ideas into working products, industrial deployments, and filed patents.</p>' +
                     '<div class="about-pillars">' +
                     '<div class="pillar-item">' +
@@ -2612,7 +3020,8 @@
                     '</div>' +
                     '</div>' +
                     '</div>' +
-                    '</section>';
+                    '</section>' +
+                    '</div>';
             }
 
             function renderEducation(list) {
@@ -3093,6 +3502,10 @@
             }
 
             function typeRoles() {
+                if (window.__roleTimer) {
+                    clearTimeout(window.__roleTimer);
+                    window.__roleTimer = null;
+                }
                 var roles = ["Full-Stack Developer", "Cybersecurity Enthusiast", "Blockchain Builder", "IoT Tinkerer"];
                 var el = document.getElementById('typed-role');
                 if (!el) return;
@@ -3104,18 +3517,635 @@
                     if (!deleting) {
                         ci++;
                         el.textContent = word.slice(0, ci);
-                        if (ci === word.length) { deleting = true; setTimeout(tick, 1400); return; }
+                        if (ci === word.length) { deleting = true; window.__roleTimer = setTimeout(tick, 1400); return; }
                     } else {
                         ci--;
                         el.textContent = word.slice(0, ci);
                         if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; }
                     }
-                    setTimeout(tick, deleting ? 40 : 75);
+                    window.__roleTimer = setTimeout(tick, deleting ? 40 : 75);
                 }
-                setTimeout(tick, 900);
+                window.__roleTimer = setTimeout(tick, 900);
+            }
+
+            /* =====================================================================
+               ENCRYPTED ADMIN PANEL (Salted SHA-256, zero-DB localStorage + Export)
+               ===================================================================== */
+            var ADMIN_SALT = 'uj-port-sec-v1:';
+            var ADMIN_HASH = '00003d9f1232aabf323ccacca69ab1267945245291c4d9c0f9ef70da013d5729';
+            var ADMIN_SESSION_KEY = 'uj_admin_auth_v1';
+
+            function sha256Hex(ascii) {
+                function rightRotate(value, amount) {
+                    return (value >>> amount) | (value << (32 - amount));
+                }
+                var mathPow = Math.pow;
+                var maxWord = mathPow(2, 32);
+                var lengthProperty = 'length';
+                var i, j, result = '';
+                var words = [];
+                var asciiBitLength = ascii[lengthProperty] * 8;
+                var hash = sha256Hex.h = sha256Hex.h || [];
+                var k = sha256Hex.k = sha256Hex.k || [];
+                var primeCounter = k[lengthProperty];
+                var isComposite = {};
+                for (var candidate = 2; primeCounter < 64; candidate++) {
+                    if (!isComposite[candidate]) {
+                        for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+                        hash[primeCounter] = (mathPow(candidate, .5) * maxWord) | 0;
+                        k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+                    }
+                }
+                ascii += '\x80';
+                while (ascii[lengthProperty] % 64 - 56) ascii += '\x00';
+                for (i = 0; i < ascii[lengthProperty]; i++) {
+                    j = ascii.charCodeAt(i);
+                    if (j >> 8) return '';
+                    words[i >> 2] |= j << ((3 - i) % 4) * 8;
+                }
+                words[words[lengthProperty]] = ((asciiBitLength / maxWord) | 0);
+                words[words[lengthProperty]] = (asciiBitLength);
+                for (j = 0; j < words[lengthProperty];) {
+                    var w = words.slice(j, j += 16);
+                    var oldHash = hash;
+                    hash = hash.slice(0, 8);
+                    for (i = 0; i < 64; i++) {
+                        var w15 = w[i - 15], w2 = w[i - 2];
+                        var a = hash[0], e = hash[4];
+                        var temp1 = hash[7]
+                            + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+                            + ((e & hash[5]) ^ ((~e) & hash[6]))
+                            + k[i]
+                            + (w[i] = (i < 16) ? w[i] : (
+                                w[i - 16]
+                                + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+                                + w[i - 7]
+                                + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+                            ) | 0);
+                        var temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+                            + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+                        hash = [(temp1 + temp2) | 0].concat(hash);
+                        hash[4] = (hash[4] + temp1) | 0;
+                    }
+                    for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+                }
+                for (i = 0; i < 8; i++) {
+                    for (j = 3; j + 1; j--) {
+                        var b = (hash[i] >> (j * 8)) & 255;
+                        result += ((b < 16) ? 0 : '') + b.toString(16);
+                    }
+                }
+                return result;
+            }
+
+            function utf8Encode(str) {
+                return unescape(encodeURIComponent(str));
+            }
+
+            function isAdminUnlocked() {
+                try {
+                    return sessionStorage.getItem(ADMIN_SESSION_KEY) === ADMIN_HASH;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            var adminState = {
+                open: false,
+                tab: 'achievements',
+                editIndex: null,
+                editSubKey: null,
+                loginError: ''
+            };
+
+            var ADMIN_TABS = [
+                { id: 'education', label: 'Education' },
+                { id: 'experience', label: 'Experience' },
+                { id: 'skills', label: 'Skills' },
+                { id: 'achievements', label: 'Achievements' },
+                { id: 'certifications', label: 'Certifications' },
+                { id: 'patents', label: 'Patents' },
+                { id: 'research', label: 'Research Paper' },
+                { id: 'projects', label: 'Projects' }
+            ];
+
+            function openAdminPanel() {
+                adminState.open = true;
+                adminState.loginError = '';
+                var overlay = document.getElementById('admin-overlay');
+                if (!overlay) return;
+                overlay.classList.remove('hidden');
+                overlay.setAttribute('aria-hidden', 'false');
+                renderAdminModal();
+            }
+
+            function closeAdminPanel() {
+                adminState.open = false;
+                adminState.editIndex = null;
+                adminState.editSubKey = null;
+                var overlay = document.getElementById('admin-overlay');
+                if (!overlay) return;
+                overlay.classList.add('hidden');
+                overlay.setAttribute('aria-hidden', 'true');
+            }
+
+            function renderAdminModal() {
+                var overlay = document.getElementById('admin-overlay');
+                if (!overlay) return;
+                if (!isAdminUnlocked()) {
+                    overlay.innerHTML = '' +
+                        '<div class="admin-modal is-login">' +
+                        '<div class="admin-head">' +
+                        '<div class="admin-head-title">Admin Access <span class="admin-badge">SHA-256</span></div>' +
+                        '<button type="button" class="admin-btn-sm" id="admin-close-btn">Close</button>' +
+                        '</div>' +
+                        '<form class="admin-login-box" id="admin-login-form">' +
+                        '<p>Enter your admin password to manage portfolio sections. Authentication is verified locally with salted SHA-256 encryption.</p>' +
+                        (adminState.loginError ? '<div class="admin-error">' + escapeHtml(adminState.loginError) + '</div>' : '') +
+                        '<div class="admin-field"><label for="admin-pass-input">Password</label><input type="password" id="admin-pass-input" placeholder="Enter admin password" autocomplete="current-password" required /></div>' +
+                        '<div style="display:flex;gap:10px;justify-content:flex-end;">' +
+                        '<button type="submit" class="admin-btn-sm primary">Unlock Panel</button>' +
+                        '</div>' +
+                        '</form>' +
+                        '</div>';
+                    var passEl = document.getElementById('admin-pass-input');
+                    if (passEl) passEl.focus();
+                    document.getElementById('admin-close-btn').addEventListener('click', closeAdminPanel);
+                    document.getElementById('admin-login-form').addEventListener('submit', function (e) {
+                        e.preventDefault();
+                        var val = document.getElementById('admin-pass-input').value;
+                        var digest = sha256Hex(utf8Encode(ADMIN_SALT + val));
+                        if (digest === ADMIN_HASH) {
+                            try { sessionStorage.setItem(ADMIN_SESSION_KEY, ADMIN_HASH); } catch (err) {}
+                            adminState.loginError = '';
+                            renderAdminModal();
+                        } else {
+                            adminState.loginError = 'Invalid password. Please try again.';
+                            renderAdminModal();
+                        }
+                    });
+                    return;
+                }
+
+                var tabsHtml = ADMIN_TABS.map(function (t) {
+                    return '<button type="button" class="admin-tab' + (adminState.tab === t.id ? ' active' : '') + '" data-admin-tab="' + t.id + '">' + escapeHtml(t.label) + '</button>';
+                }).join('');
+
+                overlay.innerHTML = '' +
+                    '<div class="admin-modal">' +
+                    '<div class="admin-head">' +
+                    '<div class="admin-head-title">Portfolio Admin Panel <span class="admin-badge">UNLOCKED</span></div>' +
+                    '<div class="admin-head-actions">' +
+                    '<button type="button" class="admin-btn-sm primary" id="admin-export-btn">Export Updated index.html</button>' +
+                    '<button type="button" class="admin-btn-sm danger" id="admin-reset-btn">Reset Defaults</button>' +
+                    '<button type="button" class="admin-btn-sm" id="admin-logout-btn">Logout</button>' +
+                    '<button type="button" class="admin-btn-sm" id="admin-close-btn">Close</button>' +
+                    '</div>' +
+                    '</div>' +
+                    '<div class="admin-tabs" id="admin-tabs">' + tabsHtml + '</div>' +
+                    '<div class="admin-body" id="admin-body">' + renderAdminTabContent() + '</div>' +
+                    '</div>';
+
+                bindAdminEvents();
+            }
+
+            function renderViewToggleField(idPrefix, labelText, hasLink, linkVal, placeholder) {
+                return '' +
+                    '<label class="admin-toggle-row"><input type="checkbox" id="' + idPrefix + '-has-link"' + (hasLink ? ' checked' : '') + ' /> ' + escapeHtml(labelText) + '</label>' +
+                    '<div class="admin-field' + (hasLink ? '' : ' hidden') + '" id="' + idPrefix + '-link-wrap">' +
+                    '<label for="' + idPrefix + '-link">Path or URL</label>' +
+                    '<input type="text" id="' + idPrefix + '-link" value="' + escapeHtml(linkVal || '') + '" placeholder="' + escapeHtml(placeholder) + '" />' +
+                    '</div>';
+            }
+
+            function renderAdminTabContent() {
+                var tab = adminState.tab;
+                var editing = adminState.editIndex !== null;
+                var formHtml = '';
+                var listHtml = '';
+
+                if (tab === 'education') {
+                    var edu = editing ? EDUCATION[adminState.editIndex] : {};
+                    formHtml = '<div class="admin-form-card"><h4>' + (editing ? 'Edit Education Entry' : 'Add Education Entry') + '</h4><form id="admin-item-form">' +
+                        '<div class="admin-grid-2">' +
+                        '<div class="admin-field"><label>Institution</label><input type="text" id="af-institution" required value="' + escapeHtml(edu.institution || '') + '" placeholder="e.g. Vishwakarma Institute of Technology" /></div>' +
+                        '<div class="admin-field"><label>Degree / Program</label><input type="text" id="af-degree" required value="' + escapeHtml(edu.degree || '') + '" placeholder="e.g. B.Tech CSE" /></div>' +
+                        '<div class="admin-field"><label>Duration</label><input type="text" id="af-duration" value="' + escapeHtml(edu.duration || '') + '" placeholder="e.g. Aug 2024 – 2028" /></div>' +
+                        '<div class="admin-field"><label>Description</label><input type="text" id="af-description" value="' + escapeHtml(edu.description || '') + '" placeholder="e.g. CGPA: 9.09" /></div>' +
+                        '</div>' +
+                        renderFormSubmitBar(editing) + '</form></div>';
+                    listHtml = renderAdminList(EDUCATION, function (item) {
+                        return '<strong>' + escapeHtml(item.institution) + '</strong><span>' + escapeHtml(item.degree) + (item.duration ? ' · ' + escapeHtml(item.duration) : '') + '</span>';
+                    });
+                } else if (tab === 'experience') {
+                    var expSource = (adminState.editSubKey === 'extra') ? EXTRACURRICULAR : EXPERIENCE;
+                    var exp = editing ? expSource[adminState.editIndex] : {};
+                    var curKind = editing ? (adminState.editSubKey || 'prof') : 'prof';
+                    formHtml = '<div class="admin-form-card"><h4>' + (editing ? 'Edit Experience Entry' : 'Add Experience Entry') + '</h4><form id="admin-item-form">' +
+                        '<div class="admin-grid-2">' +
+                        '<div class="admin-field"><label>Category</label><select id="af-exp-kind"' + (editing ? ' disabled' : '') + '><option value="prof"' + (curKind === 'prof' ? ' selected' : '') + '>Professional Experience</option><option value="extra"' + (curKind === 'extra' ? ' selected' : '') + '>Extracurricular Activity</option></select></div>' +
+                        '<div class="admin-field"><label>Position / Role</label><input type="text" id="af-position" required value="' + escapeHtml(exp.position || '') + '" placeholder="e.g. Security Intern" /></div>' +
+                        '<div class="admin-field"><label>Company / Organization</label><input type="text" id="af-company" required value="' + escapeHtml(exp.company || '') + '" placeholder="e.g. Algo Analytics Pvt. Ltd." /></div>' +
+                        '<div class="admin-field"><label>Duration</label><input type="text" id="af-duration" value="' + escapeHtml(exp.duration || '') + '" placeholder="e.g. Dec 2025 – Mar 2026" /></div>' +
+                        '</div>' +
+                        '<div class="admin-field"><label>Location</label><input type="text" id="af-location" value="' + escapeHtml(exp.location || '') + '" placeholder="e.g. Pune, India" /></div>' +
+                        renderFormSubmitBar(editing) + '</form></div>';
+
+                    listHtml = '<div class="admin-list">' +
+                        EXPERIENCE.map(function (item, idx) {
+                            return renderAdminRowHtml(idx, 'prof', '<strong>' + escapeHtml(item.position) + ' · [Professional]</strong><span>' + escapeHtml(item.company) + ' · ' + escapeHtml(item.duration) + '</span>');
+                        }).join('') +
+                        EXTRACURRICULAR.map(function (item, idx) {
+                            return renderAdminRowHtml(idx, 'extra', '<strong>' + escapeHtml(item.position) + ' · [Extracurricular]</strong><span>' + escapeHtml(item.company) + ' · ' + escapeHtml(item.duration) + '</span>');
+                        }).join('') +
+                        '</div>';
+                } else if (tab === 'skills') {
+                    var sk = editing ? SKILLS[adminState.editIndex] : {};
+                    var cats = [];
+                    SKILLS.forEach(function (s) { if (s.category && cats.indexOf(s.category) === -1) cats.push(s.category); });
+                    formHtml = '<div class="admin-form-card"><h4>' + (editing ? 'Edit Skill' : 'Add Skill') + '</h4><form id="admin-item-form">' +
+                        '<div class="admin-grid-2">' +
+                        '<div class="admin-field"><label>Skill Name</label><input type="text" id="af-skill-name" required value="' + escapeHtml(sk.name || '') + '" placeholder="e.g. Burp Suite" /></div>' +
+                        '<div class="admin-field"><label>Category</label><input type="text" list="skill-cat-list" id="af-skill-cat" required value="' + escapeHtml(sk.category || 'Security & Other') + '" /><datalist id="skill-cat-list">' + cats.map(function (c) { return '<option value="' + escapeHtml(c) + '">'; }).join('') + '</datalist></div>' +
+                        '</div>' +
+                        '<div class="admin-field"><label>Icon Slug (optional SimpleIcons name)</label><input type="text" id="af-skill-icon" value="' + escapeHtml(sk.icon || '') + '" placeholder="e.g. docker, python, kalilinux" /></div>' +
+                        renderFormSubmitBar(editing) + '</form></div>';
+                    listHtml = renderAdminList(SKILLS, function (item) {
+                        return '<strong>' + escapeHtml(item.name) + '</strong><span>Category: ' + escapeHtml(item.category) + (item.icon ? ' · icon: ' + escapeHtml(item.icon) : '') + '</span>';
+                    });
+                } else if (tab === 'achievements') {
+                    var ach = editing ? ACHIEVEMENTS[adminState.editIndex] : {};
+                    var hasAchLink = !!(ach.link);
+                    formHtml = '<div class="admin-form-card"><h4>' + (editing ? 'Edit Achievement' : 'Add New Achievement') + '</h4><form id="admin-item-form">' +
+                        '<div class="admin-grid-2">' +
+                        '<div class="admin-field"><label>Title</label><input type="text" id="af-title" required value="' + escapeHtml(ach.title || '') + '" placeholder="e.g. Hackathon Winner" /></div>' +
+                        '<div class="admin-field"><label>Subtitle</label><input type="text" id="af-subtitle" value="' + escapeHtml(ach.subtitle || '') + '" placeholder="e.g. Winner / Finalist" /></div>' +
+                        '<div class="admin-field"><label>Meta (Org &amp; Year)</label><input type="text" id="af-meta" value="' + escapeHtml(ach.meta || '') + '" placeholder="e.g. VIT Pune, 2026" /></div>' +
+                        '<div class="admin-field"><label>Icon</label><select id="af-icon"><option value="award"' + (ach.icon === 'award' ? ' selected' : '') + '>Award</option><option value="target"' + (ach.icon === 'target' ? ' selected' : '') + '>Target</option><option value="filetext"' + (ach.icon === 'filetext' ? ' selected' : '') + '>Document</option><option value="trophy"' + (ach.icon === 'trophy' ? ' selected' : '') + '>Trophy</option></select></div>' +
+                        '</div>' +
+                        '<div class="admin-field"><label>Description</label><textarea id="af-description" placeholder="Brief summary of the achievement...">' + escapeHtml(ach.description || '') + '</textarea></div>' +
+                        renderViewToggleField('af-ach', 'Include "View" button for this achievement', hasAchLink, ach.link, 'Achievements/certificate.jpeg or https://...') +
+                        renderFormSubmitBar(editing) + '</form></div>';
+                    listHtml = renderAdminList(ACHIEVEMENTS, function (item) {
+                        return '<strong>' + escapeHtml(item.title) + (item.subtitle ? ' — ' + escapeHtml(item.subtitle) : '') + '</strong><span>' + (item.link ? 'View: ' + escapeHtml(item.link) : 'No View link') + '</span>';
+                    });
+                } else if (tab === 'certifications') {
+                    var cert = editing ? CERTIFICATIONS[adminState.editIndex] : {};
+                    var hasCertLink = !!(cert.link);
+                    formHtml = '<div class="admin-form-card"><h4>' + (editing ? 'Edit Certification' : 'Add New Certification') + '</h4><form id="admin-item-form">' +
+                        '<div class="admin-grid-2">' +
+                        '<div class="admin-field"><label>Certificate Name</label><input type="text" id="af-cert-name" required value="' + escapeHtml(cert.name || '') + '" placeholder="e.g. CompTIA Security+" /></div>' +
+                        '<div class="admin-field"><label>Issuer</label><input type="text" id="af-cert-issuer" required value="' + escapeHtml(cert.issuer || '') + '" placeholder="e.g. IBM · Coursera" /></div>' +
+                        '</div>' +
+                        renderViewToggleField('af-cert', 'Include "View certificate" button', hasCertLink, cert.link, 'certificates/my-cert.pdf or https://...') +
+                        renderFormSubmitBar(editing) + '</form></div>';
+                    listHtml = renderAdminList(CERTIFICATIONS, function (item) {
+                        return '<strong>' + escapeHtml(item.name) + '</strong><span>' + escapeHtml(item.issuer) + (item.link ? ' · View: ' + escapeHtml(item.link) : ' · No View link') + '</span>';
+                    });
+                } else if (tab === 'patents') {
+                    var pat = editing ? PATENTS[adminState.editIndex] : {};
+                    var hasFiled = !!(pat.filedLink);
+                    var hasPub = !!(pat.publishedLink);
+                    formHtml = '<div class="admin-form-card"><h4>' + (editing ? 'Edit Patent' : 'Add New Patent') + '</h4><form id="admin-item-form">' +
+                        '<div class="admin-field"><label>Patent Title</label><input type="text" id="af-pat-title" required value="' + escapeHtml(pat.title || '') + '" placeholder="Full patent title" /></div>' +
+                        '<div class="admin-grid-2">' +
+                        '<div class="admin-field"><label>Status</label><select id="af-pat-status"><option value="filed"' + (pat.status !== 'filed_published' ? ' selected' : '') + '>Filed</option><option value="filed_published"' + (pat.status === 'filed_published' ? ' selected' : '') + '>Filed &amp; Published</option></select></div>' +
+                        '<div class="admin-field"><label>Country</label><input type="text" id="af-pat-country" required value="' + escapeHtml(pat.country || '') + '" placeholder="e.g. India / Republic of South Africa" /></div>' +
+                        '<div class="admin-field"><label>Application Number</label><input type="text" id="af-pat-appno" required value="' + escapeHtml(pat.appNo || '') + '" placeholder="e.g. 202621050945" /></div>' +
+                        '<div class="admin-field"><label>Tags (comma separated)</label><input type="text" id="af-pat-tags" value="' + escapeHtml((pat.tags || []).join(', ')) + '" placeholder="Edge AI, IoT, Privacy" /></div>' +
+                        '</div>' +
+                        renderViewToggleField('af-pat-filed', 'Include "Filed" View button', hasFiled, pat.filedLink, 'Patents/Filed/doc.pdf or https://...') +
+                        renderViewToggleField('af-pat-pub', 'Include "Published" View button', hasPub, pat.publishedLink, 'Patents/Published/doc.pdf or https://...') +
+                        renderFormSubmitBar(editing) + '</form></div>';
+                    listHtml = renderAdminList(PATENTS, function (item) {
+                        return '<strong>' + escapeHtml(item.title) + '</strong><span>' + escapeHtml(item.country) + ' · App: ' + escapeHtml(item.appNo) + (item.filedLink ? ' · Filed Link' : '') + (item.publishedLink ? ' · Published Link' : '') + '</span>';
+                    });
+                } else if (tab === 'research') {
+                    var res = editing ? RESEARCH[adminState.editIndex] : {};
+                    var hasResLink = !!(res.link);
+                    formHtml = '<div class="admin-form-card"><h4>' + (editing ? 'Edit Research Paper' : 'Add Research Paper') + '</h4><form id="admin-item-form">' +
+                        '<div class="admin-field"><label>Paper Title</label><input type="text" id="af-res-title" required value="' + escapeHtml(res.title || '') + '" placeholder="e.g. IEEE Xplore Published Research Paper" /></div>' +
+                        renderViewToggleField('af-res', 'Include "View paper" button', hasResLink, res.link, 'https://ieeexplore.ieee.org/document/... or ResearchPaper/paper.pdf') +
+                        renderFormSubmitBar(editing) + '</form></div>';
+                    listHtml = renderAdminList(RESEARCH, function (item) {
+                        return '<strong>' + escapeHtml(item.title) + '</strong><span>' + (item.link ? 'View: ' + escapeHtml(item.link) : 'No View link') + '</span>';
+                    });
+                } else if (tab === 'projects') {
+                    var prj = editing ? PROJECTS[adminState.editIndex] : {};
+                    var hasPrjLink = !!(prj.githubLink);
+                    formHtml = '<div class="admin-form-card"><h4>' + (editing ? 'Edit Project' : 'Add Project') + '</h4><form id="admin-item-form">' +
+                        '<div class="admin-grid-2">' +
+                        '<div class="admin-field"><label>Project Name</label><input type="text" id="af-prj-name" required value="' + escapeHtml(prj.name || '') + '" placeholder="e.g. NetGuard IDS" /></div>' +
+                        '<div class="admin-field"><label>Status Pill (optional)</label><input type="text" id="af-prj-status" value="' + escapeHtml(prj.status || '') + '" placeholder="e.g. Winner / Patent Filed" /></div>' +
+                        '</div>' +
+                        '<div class="admin-field"><label>Subtitle (optional)</label><input type="text" id="af-prj-subtitle" value="' + escapeHtml(prj.subtitle || '') + '" placeholder="Short tagline" /></div>' +
+                        '<div class="admin-field"><label>Description</label><textarea id="af-prj-desc" required placeholder="What it does and why it matters...">' + escapeHtml(Array.isArray(prj.description) ? prj.description.join(' ') : (prj.description || '')) + '</textarea></div>' +
+                        '<div class="admin-grid-2">' +
+                        '<div class="admin-field"><label>Highlights (one per line)</label><textarea id="af-prj-highlights" placeholder="Key bullet 1&#10;Key bullet 2">' + escapeHtml((prj.highlights || []).join('\n')) + '</textarea></div>' +
+                        '<div class="admin-field"><label>Tags (comma separated)</label><input type="text" id="af-prj-tags" value="' + escapeHtml((prj.tags || []).join(', ')) + '" placeholder="Python, React, Docker" /></div>' +
+                        '</div>' +
+                        renderViewToggleField('af-prj', 'Include GitHub / View link button', hasPrjLink, prj.githubLink, 'https://github.com/Umar-Jahangir/...') +
+                        renderFormSubmitBar(editing) + '</form></div>';
+                    listHtml = renderAdminList(PROJECTS, function (item) {
+                        return '<strong>' + escapeHtml(item.name) + '</strong><span>' + (item.tags ? escapeHtml(item.tags.join(', ')) : '') + (item.githubLink ? ' · ' + escapeHtml(item.githubLink) : '') + '</span>';
+                    });
+                }
+
+                return formHtml + '<div><h4 style="margin:0 0 10px 0;font-family:var(--mono);font-size:12px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;">Existing Entries (' + escapeHtml(tab) + ')</h4>' + listHtml + '</div>';
+            }
+
+            function renderFormSubmitBar(editing) {
+                return '<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:6px;">' +
+                    (editing ? '<button type="button" class="admin-btn-sm" id="admin-cancel-edit">Cancel Edit</button>' : '') +
+                    '<button type="submit" class="admin-btn-sm primary">' + (editing ? 'Save Changes' : 'Add Entry') + '</button>' +
+                    '</div>';
+            }
+
+            function renderAdminRowHtml(idx, subKey, infoHtml) {
+                return '<div class="admin-item-row">' +
+                    '<div class="admin-item-info">' + infoHtml + '</div>' +
+                    '<div class="admin-item-btns">' +
+                    '<button type="button" class="admin-btn-sm" data-admin-edit="' + idx + '" data-admin-sub="' + (subKey || '') + '">Edit</button>' +
+                    '<button type="button" class="admin-btn-sm danger" data-admin-del="' + idx + '" data-admin-sub="' + (subKey || '') + '">Delete</button>' +
+                    '</div>' +
+                    '</div>';
+            }
+
+            function renderAdminList(arr, formatter) {
+                if (!arr || !arr.length) return '<div class="empty-note">// no entries yet</div>';
+                return '<div class="admin-list">' + arr.map(function (item, idx) {
+                    return renderAdminRowHtml(idx, '', formatter(item));
+                }).join('') + '</div>';
+            }
+
+            function bindToggleControl(prefix) {
+                var cb = document.getElementById(prefix + '-has-link');
+                var wrap = document.getElementById(prefix + '-link-wrap');
+                if (cb && wrap) {
+                    cb.addEventListener('change', function () {
+                        wrap.classList.toggle('hidden', !cb.checked);
+                    });
+                }
+            }
+
+            function readToggleLink(prefix) {
+                var cb = document.getElementById(prefix + '-has-link');
+                var inp = document.getElementById(prefix + '-link');
+                if (!cb || !cb.checked || !inp) return '';
+                return inp.value.trim();
+            }
+
+            function bindAdminEvents() {
+                var closeBtn = document.getElementById('admin-close-btn');
+                if (closeBtn) closeBtn.addEventListener('click', closeAdminPanel);
+
+                var logoutBtn = document.getElementById('admin-logout-btn');
+                if (logoutBtn) {
+                    logoutBtn.addEventListener('click', function () {
+                        try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (e) {}
+                        adminState.editIndex = null;
+                        renderAdminModal();
+                    });
+                }
+
+                var resetBtn = document.getElementById('admin-reset-btn');
+                if (resetBtn) {
+                    resetBtn.addEventListener('click', function () {
+                        resetPortfolioData();
+                        adminState.editIndex = null;
+                        renderAll();
+                        renderAdminModal();
+                        showToast('Portfolio data reset to built-in defaults.');
+                    });
+                }
+
+                var exportBtn = document.getElementById('admin-export-btn');
+                if (exportBtn) exportBtn.addEventListener('click', exportUpdatedHtml);
+
+                document.querySelectorAll('[data-admin-tab]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        adminState.tab = btn.getAttribute('data-admin-tab');
+                        adminState.editIndex = null;
+                        adminState.editSubKey = null;
+                        renderAdminModal();
+                    });
+                });
+
+                bindToggleControl('af-ach');
+                bindToggleControl('af-cert');
+                bindToggleControl('af-pat-filed');
+                bindToggleControl('af-pat-pub');
+                bindToggleControl('af-res');
+                bindToggleControl('af-prj');
+
+                var cancelEdit = document.getElementById('admin-cancel-edit');
+                if (cancelEdit) {
+                    cancelEdit.addEventListener('click', function () {
+                        adminState.editIndex = null;
+                        adminState.editSubKey = null;
+                        renderAdminModal();
+                    });
+                }
+
+                document.querySelectorAll('[data-admin-edit]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        adminState.editIndex = parseInt(btn.getAttribute('data-admin-edit'), 10);
+                        adminState.editSubKey = btn.getAttribute('data-admin-sub') || null;
+                        renderAdminModal();
+                    });
+                });
+
+                document.querySelectorAll('[data-admin-del]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        var idx = parseInt(btn.getAttribute('data-admin-del'), 10);
+                        var sub = btn.getAttribute('data-admin-sub');
+                        var targetArr = getTargetArray(adminState.tab, sub);
+                        if (!targetArr) return;
+                        targetArr.splice(idx, 1);
+                        adminState.editIndex = null;
+                        adminState.editSubKey = null;
+                        savePortfolioData();
+                        renderAll();
+                        renderAdminModal();
+                        showToast('Entry removed.');
+                    });
+                });
+
+                var itemForm = document.getElementById('admin-item-form');
+                if (itemForm) {
+                    itemForm.addEventListener('submit', function (e) {
+                        e.preventDefault();
+                        handleAdminFormSubmit();
+                    });
+                }
+            }
+
+            function getTargetArray(tab, sub) {
+                if (tab === 'education') return EDUCATION;
+                if (tab === 'experience') return (sub === 'extra') ? EXTRACURRICULAR : EXPERIENCE;
+                if (tab === 'skills') return SKILLS;
+                if (tab === 'achievements') return ACHIEVEMENTS;
+                if (tab === 'certifications') return CERTIFICATIONS;
+                if (tab === 'patents') return PATENTS;
+                if (tab === 'research') return RESEARCH;
+                if (tab === 'projects') return PROJECTS;
+                return null;
+            }
+
+            function handleAdminFormSubmit() {
+                var tab = adminState.tab;
+                var editing = adminState.editIndex !== null;
+                var item = null;
+                var sub = adminState.editSubKey;
+
+                if (tab === 'education') {
+                    item = {
+                        institution: document.getElementById('af-institution').value.trim(),
+                        degree: document.getElementById('af-degree').value.trim(),
+                        duration: document.getElementById('af-duration').value.trim(),
+                        description: document.getElementById('af-description').value.trim()
+                    };
+                } else if (tab === 'experience') {
+                    if (!editing) sub = document.getElementById('af-exp-kind').value;
+                    item = {
+                        position: document.getElementById('af-position').value.trim(),
+                        company: document.getElementById('af-company').value.trim(),
+                        duration: document.getElementById('af-duration').value.trim(),
+                        location: document.getElementById('af-location').value.trim()
+                    };
+                } else if (tab === 'skills') {
+                    item = {
+                        name: document.getElementById('af-skill-name').value.trim(),
+                        category: document.getElementById('af-skill-cat').value.trim() || 'Other'
+                    };
+                    var skIcon = document.getElementById('af-skill-icon').value.trim();
+                    if (skIcon) item.icon = skIcon;
+                } else if (tab === 'achievements') {
+                    item = {
+                        icon: document.getElementById('af-icon').value,
+                        title: document.getElementById('af-title').value.trim(),
+                        subtitle: document.getElementById('af-subtitle').value.trim(),
+                        meta: document.getElementById('af-meta').value.trim(),
+                        description: document.getElementById('af-description').value.trim()
+                    };
+                    var achLink = readToggleLink('af-ach');
+                    if (achLink) item.link = achLink;
+                } else if (tab === 'certifications') {
+                    item = {
+                        name: document.getElementById('af-cert-name').value.trim(),
+                        issuer: document.getElementById('af-cert-issuer').value.trim()
+                    };
+                    var certLink = readToggleLink('af-cert');
+                    if (certLink) item.link = certLink;
+                } else if (tab === 'patents') {
+                    var tagsRaw = document.getElementById('af-pat-tags').value;
+                    item = {
+                        title: document.getElementById('af-pat-title').value.trim(),
+                        status: document.getElementById('af-pat-status').value,
+                        country: document.getElementById('af-pat-country').value.trim(),
+                        appNo: document.getElementById('af-pat-appno').value.trim(),
+                        tags: tagsRaw.split(',').map(function (t) { return t.trim(); }).filter(Boolean)
+                    };
+                    var fLink = readToggleLink('af-pat-filed');
+                    var pLink = readToggleLink('af-pat-pub');
+                    if (fLink) item.filedLink = fLink;
+                    if (pLink) item.publishedLink = pLink;
+                } else if (tab === 'research') {
+                    item = {
+                        title: document.getElementById('af-res-title').value.trim()
+                    };
+                    var rLink = readToggleLink('af-res');
+                    if (rLink) item.link = rLink;
+                } else if (tab === 'projects') {
+                    var prjTags = document.getElementById('af-prj-tags').value.split(',').map(function (t) { return t.trim(); }).filter(Boolean);
+                    var prjHl = document.getElementById('af-prj-highlights').value.split(/\r?\n/).map(function (h) { return h.trim(); }).filter(Boolean);
+                    item = {
+                        name: document.getElementById('af-prj-name').value.trim(),
+                        description: document.getElementById('af-prj-desc').value.trim(),
+                        tags: prjTags
+                    };
+                    var st = document.getElementById('af-prj-status').value.trim();
+                    var subT = document.getElementById('af-prj-subtitle').value.trim();
+                    if (st) item.status = st;
+                    if (subT) item.subtitle = subT;
+                    if (prjHl.length) item.highlights = prjHl;
+                    var gLink = readToggleLink('af-prj');
+                    if (gLink) item.githubLink = gLink;
+                }
+
+                var targetArr = getTargetArray(tab, sub);
+                if (!targetArr || !item) return;
+
+                if (editing) {
+                    targetArr[adminState.editIndex] = item;
+                } else {
+                    targetArr.push(item);
+                }
+
+                adminState.editIndex = null;
+                adminState.editSubKey = null;
+                savePortfolioData();
+                renderAll();
+                renderAdminModal();
+                showToast(editing ? 'Entry updated!' : 'New entry added!');
+            }
+
+            function exportUpdatedHtml() {
+                var clone = document.documentElement.cloneNode(true);
+                var pub = clone.querySelector('#public-view');
+                if (pub) pub.innerHTML = '';
+                var rail = clone.querySelector('#left-social-rail');
+                if (rail) rail.innerHTML = '';
+                var adm = clone.querySelector('#admin-overlay');
+                if (adm) {
+                    adm.innerHTML = '';
+                    adm.classList.add('hidden');
+                    adm.setAttribute('aria-hidden', 'true');
+                }
+                var logo = clone.querySelector('#logo-btn');
+                if (logo) logo.innerHTML = '';
+                var menu = clone.querySelector('#menu-toggle');
+                if (menu) menu.innerHTML = '';
+
+                var dataBlock = '/* DATA_START */\n' +
+                    '            var EDUCATION = ' + JSON.stringify(EDUCATION, null, 12) + ';\n' +
+                    '            var EXPERIENCE = ' + JSON.stringify(EXPERIENCE, null, 12) + ';\n' +
+                    '            var EXTRACURRICULAR = ' + JSON.stringify(EXTRACURRICULAR, null, 12) + ';\n' +
+                    '            var SKILLS = ' + JSON.stringify(SKILLS, null, 12) + ';\n' +
+                    '            var ACHIEVEMENTS = ' + JSON.stringify(ACHIEVEMENTS, null, 12) + ';\n' +
+                    '            var CERTIFICATIONS = ' + JSON.stringify(CERTIFICATIONS, null, 12) + ';\n' +
+                    '            var PATENTS = ' + JSON.stringify(PATENTS, null, 12) + ';\n' +
+                    '            var RESEARCH = ' + JSON.stringify(RESEARCH, null, 12) + ';\n' +
+                    '            var PROJECTS = ' + JSON.stringify(PROJECTS, null, 12) + ';\n' +
+                    '            /* DATA_END */';
+
+                var scripts = clone.querySelectorAll('script');
+                var mainScript = scripts[scripts.length - 1];
+                if (mainScript) {
+                    mainScript.textContent = mainScript.textContent.replace(/\/\* DATA_START \*\/[\s\S]*?\/\* DATA_END \*\//, dataBlock);
+                }
+
+                var htmlOut = '<!DOCTYPE html>\n' + clone.outerHTML;
+                var blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = 'index.html';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+                showToast('Exported updated index.html!');
             }
 
             document.getElementById('logo-btn').innerHTML = ICONS.home;
+            document.getElementById('logo-btn').addEventListener('click', openAdminPanel);
+            document.getElementById('admin-overlay').addEventListener('click', function (e) {
+                if (e.target === this) closeAdminPanel();
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && adminState.open) closeAdminPanel();
+            });
             document.getElementById('menu-toggle').innerHTML = ICONS.menu;
             document.getElementById('menu-toggle').addEventListener('click', function () {
                 document.getElementById('nav-links').classList.toggle('open');
@@ -3508,21 +4538,25 @@
                     return;
                 }
 
+                if (window.__atomRaf) {
+                    cancelAnimationFrame(window.__atomRaf);
+                    window.__atomRaf = null;
+                }
+
                 var start = null;
 
                 function frame(ts) {
                     if (start === null) start = ts;
                     var elapsed = (ts - start) / 1000;
                     place(elapsed);
-                    window.requestAnimationFrame(frame);
+                    window.__atomRaf = window.requestAnimationFrame(frame);
                 }
 
-                window.requestAnimationFrame(frame);
+                window.__atomRaf = window.requestAnimationFrame(frame);
             }
 
             renderAll();
             initPortfolioScene();
-            initAtomOrbits();
         })();
     </script>
 </body>
