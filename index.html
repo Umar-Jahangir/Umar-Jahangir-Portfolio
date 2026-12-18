@@ -767,6 +767,219 @@
             color: var(--danger);
         }
 
+        /* ---------- 3D Light / Dark Admin Toggle ---------- */
+        .theme-3d-toggle {
+            position: relative;
+            width: 78px;
+            height: 34px;
+            padding: 3px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            background: linear-gradient(180deg, #060b14 0%, #10192b 100%);
+            box-shadow:
+                inset 0 3px 6px rgba(0, 0, 0, 0.65),
+                0 3px 0 rgba(4, 8, 16, 0.9),
+                0 6px 14px rgba(0, 0, 0, 0.35);
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all .28s cubic-bezier(.22, 1, .36, 1);
+            transform-style: preserve-3d;
+        }
+
+        .theme-3d-toggle:active {
+            transform: translateY(2px);
+            box-shadow:
+                inset 0 3px 6px rgba(0, 0, 0, 0.7),
+                0 1px 0 rgba(4, 8, 16, 0.9),
+                0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .theme-3d-toggle .t3d-track-icon {
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+            pointer-events: none;
+            transition: opacity .25s ease, color .25s ease;
+        }
+
+        .theme-3d-toggle .t3d-moon {
+            color: #3fe9c4;
+            margin-left: 2px;
+        }
+
+        .theme-3d-toggle .t3d-sun {
+            color: #f5b041;
+            margin-right: 2px;
+            opacity: 0.45;
+        }
+
+        .theme-3d-thumb {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #273754, #141e33);
+            border: 1px solid rgba(63, 233, 196, 0.55);
+            box-shadow:
+                0 3px 0 #090e19,
+                0 6px 12px rgba(0, 0, 0, 0.5),
+                inset 0 1px 1px rgba(255, 255, 255, 0.25);
+            transition: transform .32s cubic-bezier(.22, 1, .36, 1), background .28s ease, border-color .28s ease;
+            z-index: 2;
+        }
+
+        .theme-3d-toggle.is-light {
+            background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 100%);
+            border-color: rgba(15, 23, 42, 0.16);
+            box-shadow:
+                inset 0 3px 6px rgba(15, 23, 42, 0.16),
+                0 3px 0 #cbd5e1,
+                0 6px 14px rgba(15, 23, 42, 0.14);
+        }
+
+        .theme-3d-toggle.is-light .t3d-moon {
+            opacity: 0.4;
+            color: #64748b;
+        }
+
+        .theme-3d-toggle.is-light .t3d-sun {
+            opacity: 1;
+            color: #d97706;
+        }
+
+        .theme-3d-toggle.is-light .theme-3d-thumb {
+            transform: translateX(44px);
+            background: linear-gradient(145deg, #ffffff, #e2e8f0);
+            border-color: rgba(217, 119, 6, 0.55);
+            box-shadow:
+                0 3px 0 #cbd5e1,
+                0 6px 12px rgba(15, 23, 42, 0.2),
+                inset 0 1px 2px rgba(255, 255, 255, 0.9);
+        }
+
+        /* ---------- Admin Panel Light Theme Overrides ---------- */
+        .admin-overlay.is-light-overlay {
+            background: #eef3f9;
+        }
+
+        .admin-modal.is-light {
+            background: #f3f6fb;
+            color: #0b1b36;
+        }
+
+        .admin-modal.is-light .admin-head {
+            background: #ffffff;
+            border-bottom-color: rgba(11, 27, 54, 0.1);
+        }
+
+        .admin-modal.is-light .admin-head-title {
+            color: #0b1b36;
+        }
+
+        .admin-modal.is-light .admin-badge {
+            background: rgba(10, 143, 106, 0.12);
+            color: #0a8f6a;
+            border-color: rgba(10, 143, 106, 0.35);
+        }
+
+        .admin-modal.is-light .admin-btn-sm {
+            background: #ffffff;
+            color: #0b1b36;
+            border-color: rgba(11, 27, 54, 0.16);
+        }
+
+        .admin-modal.is-light .admin-btn-sm:hover {
+            border-color: #0a8f6a;
+            color: #0a8f6a;
+        }
+
+        .admin-modal.is-light .admin-btn-sm.primary {
+            background: #0a8f6a;
+            color: #ffffff;
+            border-color: #0a8f6a;
+        }
+
+        .admin-modal.is-light .admin-btn-sm.danger:hover {
+            border-color: #dc2626;
+            color: #dc2626;
+        }
+
+        .admin-modal.is-light .admin-tabs {
+            background: #e9eff7;
+            border-bottom-color: rgba(11, 27, 54, 0.08);
+        }
+
+        .admin-modal.is-light .admin-tab {
+            color: #475875;
+        }
+
+        .admin-modal.is-light .admin-tab:hover {
+            color: #0b1b36;
+            background: #ffffff;
+        }
+
+        .admin-modal.is-light .admin-tab.active {
+            background: #ffffff;
+            color: #0a8f6a;
+            border-color: rgba(10, 143, 106, 0.4);
+        }
+
+        .admin-modal.is-light .admin-form-card,
+        .admin-modal.is-light .admin-item-row {
+            background: #ffffff;
+            border-color: rgba(11, 27, 54, 0.11);
+            box-shadow: 0 4px 16px rgba(11, 27, 54, 0.04);
+        }
+
+        .admin-modal.is-light .admin-form-card h4 {
+            color: #0a8f6a;
+        }
+
+        .admin-modal.is-light .admin-field label {
+            color: #475875;
+        }
+
+        .admin-modal.is-light .admin-field input,
+        .admin-modal.is-light .admin-field textarea,
+        .admin-modal.is-light .admin-field select {
+            background: #f8fafd;
+            border-color: rgba(11, 27, 54, 0.16);
+            color: #0b1b36;
+        }
+
+        .admin-modal.is-light .admin-field input:focus,
+        .admin-modal.is-light .admin-field textarea:focus,
+        .admin-modal.is-light .admin-field select:focus {
+            border-color: #0a8f6a;
+        }
+
+        .admin-modal.is-light .admin-toggle-row {
+            background: #f8fafd;
+            border-color: rgba(11, 27, 54, 0.1);
+            color: #0b1b36;
+        }
+
+        .admin-modal.is-light .admin-item-info strong {
+            color: #0b1b36;
+        }
+
+        .admin-modal.is-light .admin-item-info span,
+        .admin-modal.is-light .admin-drag-handle {
+            color: #5b6d8a;
+        }
+
+        .admin-modal.is-light .admin-item-row.is-drag-over {
+            border-color: #0a8f6a;
+            box-shadow: 0 -2px 0 0 #0a8f6a, 0 8px 20px rgba(10, 143, 106, 0.12);
+        }
+
         .admin-tabs {
             display: flex;
             gap: 6px;
@@ -3688,12 +3901,23 @@
                 }
             }
 
+            var ADMIN_THEME_KEY = 'uj_admin_theme_v1';
+
+            function loadAdminTheme() {
+                try {
+                    return localStorage.getItem(ADMIN_THEME_KEY) === 'light' ? 'light' : 'dark';
+                } catch (e) {
+                    return 'dark';
+                }
+            }
+
             var adminState = {
                 open: false,
                 tab: 'achievements',
                 editIndex: null,
                 editSubKey: null,
-                loginError: ''
+                loginError: '',
+                theme: loadAdminTheme()
             };
 
             var ADMIN_TABS = [
@@ -3727,7 +3951,7 @@
                 if (!overlay) return;
                 overlay.innerHTML = '';
                 overlay.classList.add('hidden');
-                overlay.classList.remove('is-fullscreen');
+                overlay.classList.remove('is-fullscreen', 'is-light-overlay');
                 overlay.setAttribute('aria-hidden', 'true');
             }
 
@@ -3770,16 +3994,26 @@
                     return;
                 }
 
+                var isLight = adminState.theme === 'light';
                 overlay.classList.add('is-fullscreen');
+                overlay.classList.toggle('is-light-overlay', isLight);
                 var tabsHtml = ADMIN_TABS.map(function (t) {
                     return '<button type="button" class="admin-tab' + (adminState.tab === t.id ? ' active' : '') + '" data-admin-tab="' + t.id + '">' + escapeHtml(t.label) + '</button>';
                 }).join('');
 
+                var themeSwitchHtml = '' +
+                    '<button type="button" class="theme-3d-toggle' + (isLight ? ' is-light' : '') + '" id="admin-theme-toggle" role="switch" aria-checked="' + (isLight ? 'true' : 'false') + '" aria-label="Toggle Light and Dark Admin Theme" title="Switch Light / Dark Mode">' +
+                    '<span class="t3d-track-icon t3d-moon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>' +
+                    '<span class="theme-3d-thumb"></span>' +
+                    '<span class="t3d-track-icon t3d-sun"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>' +
+                    '</button>';
+
                 overlay.innerHTML = '' +
-                    '<div class="admin-modal is-fullscreen">' +
+                    '<div class="admin-modal is-fullscreen' + (isLight ? ' is-light' : '') + '" id="admin-modal">' +
                     '<div class="admin-head">' +
                     '<div class="admin-head-title">Portfolio Admin Panel <span class="admin-badge">FULLSCREEN · UNLOCKED</span></div>' +
                     '<div class="admin-head-actions">' +
+                    themeSwitchHtml +
                     '<button type="button" class="admin-btn-sm primary" id="admin-export-btn">Export Updated index.html</button>' +
                     '<button type="button" class="admin-btn-sm danger" id="admin-reset-btn">Reset Defaults</button>' +
                     '<button type="button" class="admin-btn-sm" id="admin-logout-btn">Logout</button>' +
@@ -4012,6 +4246,21 @@
 
                 var exportBtn = document.getElementById('admin-export-btn');
                 if (exportBtn) exportBtn.addEventListener('click', exportUpdatedHtml);
+
+                var themeBtn = document.getElementById('admin-theme-toggle');
+                if (themeBtn) {
+                    themeBtn.addEventListener('click', function () {
+                        adminState.theme = (adminState.theme === 'light') ? 'dark' : 'light';
+                        try { localStorage.setItem(ADMIN_THEME_KEY, adminState.theme); } catch (e) {}
+                        var isLight = adminState.theme === 'light';
+                        var ov = document.getElementById('admin-overlay');
+                        var md = document.getElementById('admin-modal');
+                        if (ov) ov.classList.toggle('is-light-overlay', isLight);
+                        if (md) md.classList.toggle('is-light', isLight);
+                        themeBtn.classList.toggle('is-light', isLight);
+                        themeBtn.setAttribute('aria-checked', isLight ? 'true' : 'false');
+                    });
+                }
 
                 document.querySelectorAll('[data-admin-tab]').forEach(function (btn) {
                     btn.addEventListener('click', function () {
