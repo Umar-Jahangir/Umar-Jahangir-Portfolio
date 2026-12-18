@@ -46,6 +46,102 @@
             min-height: 100vh;
             position: relative;
             line-height: 1.55;
+            transition: background .25s ease, color .25s ease;
+        }
+
+        #root-scope.is-light-theme {
+            --bg: #f3f6fb;
+            --bg-2: #e8eef7;
+            --panel: #ffffff;
+            --panel-2: #eef3fa;
+            --border: rgba(15, 23, 42, 0.13);
+            --border-soft: rgba(15, 23, 42, 0.08);
+            --text: #0b1b36;
+            --text-dim: #465874;
+            --text-faint: #64748b;
+            --accent: #099e75;
+            --accent-dim: rgba(9, 158, 117, 0.12);
+            --accent-2: #6351e8;
+            --accent-2-dim: rgba(99, 81, 232, 0.12);
+        }
+
+        #root-scope.is-light-theme #navbar {
+            background: rgba(243, 246, 251, 0.86);
+        }
+
+        #root-scope.is-light-theme .btn-primary {
+            color: #ffffff;
+        }
+
+        #root-scope.is-light-theme::after {
+            background:
+                radial-gradient(circle at center, transparent 45%, rgba(15, 23, 42, 0.04) 100%),
+                linear-gradient(180deg, rgba(243, 246, 251, 0.08), rgba(226, 234, 245, 0.25));
+        }
+
+        #root-scope.is-light-theme #scene-canvas {
+            mix-blend-mode: multiply;
+            opacity: 0.24;
+        }
+
+        #root-scope.is-light-theme .about-band {
+            background: #ffffff;
+        }
+
+        #root-scope.is-light-theme .about-band .hero-visual-shell {
+            --panel: #0f1626;
+            --panel-2: #131c30;
+            --border: rgba(148, 163, 184, 0.16);
+            --text: #e8edf6;
+            --text-dim: #93a0b8;
+            --text-faint: #5b6780;
+            --accent: #3fe9c4;
+            --accent-2: #8d7bf7;
+            color: #e8edf6;
+        }
+
+        #root-scope.is-light-theme .rail-icon-btn {
+            background: #0f1626;
+            color: #eef4ff;
+            border-color: rgba(15, 23, 42, 0.2);
+        }
+
+        #root-scope.is-light-theme .rail-icon-btn:hover {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        #root-scope.is-light-theme .pc-arrow {
+            background: rgba(255, 255, 255, 0.94);
+        }
+
+        #root-scope.is-light-theme .hero-photo-card {
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
+        }
+
+        #root-scope.is-light-theme .hero-photo-caption strong {
+            color: #eef4ff;
+        }
+
+        #root-scope.is-light-theme .hero-photo-caption span,
+        #root-scope.is-light-theme .hero-photo-badge {
+            color: #3fe9c4;
+        }
+
+        #root-scope.is-light-theme .card,
+        #root-scope.is-light-theme .skill-card,
+        #root-scope.is-light-theme .cert-card,
+        #root-scope.is-light-theme .achv-card,
+        #root-scope.is-light-theme .proj-card,
+        #root-scope.is-light-theme .pc-card {
+            box-shadow: 0 8px 26px rgba(15, 23, 42, 0.05);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
         }
 
         #root-scope ::selection {
@@ -2730,7 +2826,14 @@
                     <a href="#projects">Projects</a>
                     <a href="#contact">Contact</a>
                 </div>
-                <button class="menu-toggle" id="menu-toggle"></button>
+                <div class="nav-right">
+                    <button type="button" class="theme-3d-toggle" id="public-theme-toggle" role="switch" aria-checked="false" aria-label="Toggle Light and Dark Portfolio Theme" title="Switch Light / Dark Mode">
+                        <span class="t3d-track-icon t3d-moon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+                        <span class="theme-3d-thumb"></span>
+                        <span class="t3d-track-icon t3d-sun"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+                    </button>
+                    <button class="menu-toggle" id="menu-toggle"></button>
+                </div>
             </div>
         </nav>
 
@@ -4505,6 +4608,13 @@
 
             function exportUpdatedHtml() {
                 var clone = document.documentElement.cloneNode(true);
+                var rootClone = clone.querySelector('#root-scope');
+                if (rootClone) rootClone.classList.remove('is-light-theme');
+                var pubToggleClone = clone.querySelector('#public-theme-toggle');
+                if (pubToggleClone) {
+                    pubToggleClone.classList.remove('is-light');
+                    pubToggleClone.setAttribute('aria-checked', 'false');
+                }
                 var pub = clone.querySelector('#public-view');
                 if (pub) pub.innerHTML = '';
                 var rail = clone.querySelector('#left-social-rail');
@@ -4550,6 +4660,36 @@
                 setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
                 showToast('Exported updated index.html!');
             }
+
+            var PUBLIC_THEME_KEY = 'uj_portfolio_theme_v1';
+
+            function applyPublicTheme(theme) {
+                var isLight = theme === 'light';
+                var root = document.getElementById('root-scope');
+                var btn = document.getElementById('public-theme-toggle');
+                if (root) root.classList.toggle('is-light-theme', isLight);
+                if (btn) {
+                    btn.classList.toggle('is-light', isLight);
+                    btn.setAttribute('aria-checked', isLight ? 'true' : 'false');
+                }
+            }
+
+            (function initPublicTheme() {
+                var saved = 'dark';
+                try {
+                    if (localStorage.getItem(PUBLIC_THEME_KEY) === 'light') saved = 'light';
+                } catch (e) {}
+                applyPublicTheme(saved);
+                var pubThemeBtn = document.getElementById('public-theme-toggle');
+                if (pubThemeBtn) {
+                    pubThemeBtn.addEventListener('click', function () {
+                        var root = document.getElementById('root-scope');
+                        var next = (root && root.classList.contains('is-light-theme')) ? 'dark' : 'light';
+                        try { localStorage.setItem(PUBLIC_THEME_KEY, next); } catch (e) {}
+                        applyPublicTheme(next);
+                    });
+                }
+            })();
 
             document.getElementById('logo-btn').innerHTML = ICONS.home;
             document.getElementById('logo-btn').addEventListener('click', openAdminPanel);
