@@ -3195,13 +3195,65 @@
                     ],
                     tags: ["Python", "TypeScript", "React", "Reinforcement Learning", "Causal Inference", "SHAP"],
                     githubLink: "https://github.com/Umar-Jahangir/Retail-Causal-AI"
+                },
+                {
+                    name: "SmartSched AI — Academic Timetable Generator",
+                    status: "Full-Stack & Optimization",
+                    subtitle: "Intelligent Academic Timetable Generation & Dynamic Scheduling Assistant",
+                    description: "A full-stack college scheduling platform that generates clash-free weekly timetables using Google OR-Tools CP-SAT under real institutional constraints, paired with a deterministic, rule-based explainable faculty assistant sharing the same constraint engine—no external LLM required.",
+                    highlights: [
+                        "Two engines, one shared constraint brain (CP-SAT optimizer + rule-based assistant)",
+                        "Handles faculty free hours, division day-offs, lab double-slots, and max daily idle breaks",
+                        "JWT/RBAC admin approval workflows for division timetable reviews and ad-hoc lecture requests"
+                    ],
+                    tags: ["Python", "FastAPI", "Next.js", "TypeScript", "MySQL", "OR-Tools"],
+                    githubLink: "https://github.com/Umar-Jahangir/Timetable-Generator-for-Prof.s"
+                },
+                {
+                    name: "ISGEC Overlay — MECH/STR Drawing Alignment",
+                    status: "Industrial Project",
+                    subtitle: "Automated CAD Alignment & Mismatch Detection for Industrial Plant Drawings",
+                    description: "A standalone FastAPI and ezdxf web application that automatically superimposes structural (STR) general-arrangement CAD drawings onto mechanical (MECH) drawings and reports item-level misalignments (bolts, clashes, opening fouls, and edge offsets) in millimetres.",
+                    highlights: [
+                        "Grid-based registration using Umeyama similarity transforms, deterministic RANSAC, and leave-one-out checks",
+                        "Human-in-the-loop grid axis and unit confirmation when header and grid disagree",
+                        "Exports superimposed DXF layers with QA severity markers plus JSON, CSV, and DOCX audit reports"
+                    ],
+                    tags: ["Python", "FastAPI", "ezdxf", "Computer Vision", "CAD"],
+                    githubLink: "https://github.com/Umar-Jahangir/Overlap-Struct-MechGA-Superimpose-Alignment-Analysis"
+                },
+                {
+                    name: "Prescription Scanner — Dosage Error Detection",
+                    status: "Patent Filed",
+                    subtitle: "ML-Based Handwritten Prescription Recognition & Error Detection System",
+                    description: "A clinical decision support tool that converts handwritten medical prescriptions into structured digital text using OCR (Tesseract/Gemini OCR options) and NLP, validating extracted dosages against reference drug safety limits to flag potential overdose or underdose errors.",
+                    highlights: [
+                        "Extracts medicine names, dosages, and frequencies from scanned prescription images",
+                        "Validates against DailyMed/WHO reference limits and OpenFDA indications",
+                        "Classifies prescriptions as Safe, Overdose, or Underdose with side-effect warnings (CIPC App. No. 2026/05156)"
+                    ],
+                    tags: ["TypeScript", "React", "Python", "OCR", "NLP"],
+                    githubLink: "https://github.com/Umar-Jahangir/Prescription-Scanner"
+                },
+                {
+                    name: "SignHear — Real-Time Voice-to-Sign Translator",
+                    status: "Edge AI",
+                    subtitle: "Cross-Platform Offline Accessibility App for Deaf & Hard-of-Hearing Users",
+                    description: "A cross-platform Edge AI desktop and web application (Tauri, React/TypeScript, Python/FastAPI) that translates spoken English into animated SignWriting in real time and supports offline sign-to-text/speech translation.",
+                    highlights: [
+                        "Local Whisper speech-to-text and PyTorch SignWriting model running fully on-device",
+                        "Optional Groq + LLaMA text simplification for easier sign translation",
+                        "SVG SignWriting export with microphone and system audio capture"
+                    ],
+                    tags: ["TypeScript", "Python", "PyTorch", "Tauri", "Whisper", "FastAPI"],
+                    githubLink: "https://github.com/Umar-Jahangir/SignHear"
                 }
             ];
             /* DATA_END */
 
             var DATA_STORAGE_KEY = 'uj_portfolio_data_v1';
             var DATA_VERSION_KEY = 'uj_portfolio_data_ver';
-            var DATA_VERSION = '2026-12-18-v2';
+            var DATA_VERSION = '2026-12-23-v3';
 
             function cloneDefaults() {
                 return JSON.parse(JSON.stringify({
